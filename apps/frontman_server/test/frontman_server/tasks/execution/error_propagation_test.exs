@@ -1,0 +1,85 @@
+defmodule FrontmanServer.Tasks.Execution.ErrorPropagationTest do
+  @moduledoc """
+  Integration test for the error propagation chain.
+
+  Tests that LLM stream errors are caught by try/rescue in execute_llm_call
+  and surfaced as graceful {:failed, ...} events (not {:crashed, ...}).
+
+  This verifies that when an LLM API returns an error (e.g., HTTP 400 for
+  oversized images), the error reaches the client as a clean error message
+  instead of crashing the task process.
+  """
+
+  use FrontmanServer.ExecutionCase
+
+  import FrontmanServer.Test.Fixtures.Accounts
+  import FrontmanServer.Test.Fixtures.Tasks
+
+  alias Ecto.Adapters.SQL.Sandbox
+  alias FrontmanServer.Accounts.Scope
+  alias FrontmanServer.Tasks
+  alias FrontmanServer.Tasks.Interaction
+
+  describe "LLM stream error propagation" do
+    setup do
+      pid = Sandbox.start_owner!(FrontmanServer.Repo, shared: true)
+      on_exit(fn -> Sandbox.stop_owner(pid) end)
+
+      scope = user_scope_fixture()
+      task_id = task_with_pubsub_fixture(scope, framework: "nextjs").id
+
+      {:ok, task_id: task_id, scope: scope}
+    end
+
+    @tag :capture_log
+    test "LLM stream raise persists AgentError interaction via PubSub", %{
+      task_id: task_id,
+      scope: scope
+    } do
+      # The provider returns {:ok, stream} where the stream raises when
+      # consumed — matching the real LLMClient behavior when ReqLLM emits an
+      # error chunk (e.g., HTTP 400 for oversized images). The try/rescue in
+      # execute_llm_call catches the raise and routes it through
+      # Loop.handle_error → {:failed, ...} instead of crashing the process.
+      expect_llm_responses([
+        {:stream_raise, "LLM API error: image exceeds the maximum allowed size"}
+      ])
+
+      scope = Scope.with_env_api_keys(scope, %{"openrouter" => "sk-or-test"})
+
+      {:ok, _, _} =
+        Tasks.submit_user_message(
+          scope,
+          task_id,
+          user_content("Take a screenshot"),
+          execution_request_fixture()
+        )
+
+      # Stream errors are now caught and surfaced as graceful failures.
+      assert_receive {:interaction, %Interaction.AgentError{error: reason}, _turn_number}, 5_000
+
+      assert reason =~ "image exceeds the maximum allowed size"
+    end
+
+    @tag :capture_log
+    test "LLM returning {:error, reason} persists AgentError interaction", %{
+      task_id: task_id,
+      scope: scope
+    } do
+      expect_llm_responses([{:error, :llm_api_failure}])
+
+      scope = Scope.with_env_api_keys(scope, %{"openrouter" => "sk-or-test"})
+
+      {:ok, _, _} =
+        Tasks.submit_user_message(
+          scope,
+          task_id,
+          user_content("Hello"),
+          execution_request_fixture()
+        )
+
+      # Should receive a failed interaction broadcast.
+      assert_receive {:interaction, %Interaction.AgentError{kind: "failed"}, _turn_number}, 5_000
+    end
+  end
+end

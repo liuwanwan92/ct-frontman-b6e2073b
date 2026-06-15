@@ -1,0 +1,34 @@
+{
+	"name": "@frontman-ai/react-statestore",
+	"namespace": false,
+	"reanalyze": {
+		"analysis": ["dce"],
+		"suppress": [],
+		"unsuppress": [],
+		"transitive": false
+	},
+	"sources": [
+		{
+			"dir": "src",
+			"subdirs": true
+		},
+		{
+			"dir": "test",
+			"subdirs": true,
+			"type": "dev"
+		}
+	],
+	"package-specs": [
+		{
+			"module": "esmodule",
+			"in-source": true,
+			"suffix": ".res.mjs"
+		}
+	],
+	"dependencies": ["@rescript/react"],
+	"dev-dependencies": ["rescript-vitest"],
+	"compiler-flags": [],
+	"jsx": {
+		"version": 4
+	}
+}

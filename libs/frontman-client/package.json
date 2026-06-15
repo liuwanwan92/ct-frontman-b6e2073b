@@ -1,0 +1,48 @@
+{
+	"name": "@frontman-ai/frontman-client",
+	"publishConfig": {
+		"access": "public"
+	},
+	"version": "1.0.0",
+	"description": "Browser-side client for Frontman",
+	"license": "Apache-2.0",
+	"author": "Frontman AI",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/frontman-ai/frontman.git",
+		"directory": "libs/frontman-client"
+	},
+	"homepage": "https://frontman.sh",
+	"bugs": {
+		"url": "https://github.com/frontman-ai/frontman/issues"
+	},
+	"keywords": [
+		"frontman",
+		"client",
+		"ai",
+		"development"
+	],
+	"type": "module",
+	"main": "./src/FrontmanClient.res.mjs",
+	"files": [
+		"src"
+	],
+	"scripts": {
+		"build": "rescript build",
+		"prepublishOnly": "yarn build"
+	},
+	"dependencies": {
+		"@frontman/logs": "workspace:*",
+		"@sentry/browser": "^10.53.1",
+		"phoenix": "^1.8.5"
+	},
+	"devDependencies": {
+		"@rescript/webapi": "*",
+		"rescript": "catalog:",
+		"rescript-vitest": "catalog:",
+		"sury": "catalog:",
+		"sury-ppx": "^11.0.0-alpha.2",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

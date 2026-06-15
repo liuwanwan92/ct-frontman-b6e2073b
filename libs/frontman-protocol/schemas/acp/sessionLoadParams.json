@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "sessionId": {
+      "type": "string"
+    },
+    "cwd": {
+      "type": "string"
+    },
+    "mcpServers": {
+      "items": {},
+      "type": "array"
+    },
+    "_meta": {}
+  },
+  "additionalProperties": true,
+  "required": [
+    "sessionId",
+    "cwd",
+    "mcpServers"
+  ]
+}

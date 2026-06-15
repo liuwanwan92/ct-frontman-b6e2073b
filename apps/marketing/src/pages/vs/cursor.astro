@@ -1,0 +1,210 @@
+---
+// /vs/cursor — Frontman vs Cursor Comparison Page
+// Targets: "frontman vs cursor", "cursor alternative open source", "cursor alternatives 2026"
+
+import ComparisonLayout from '../../layouts/ComparisonLayout.astro'
+import type { ComparisonFeature, Alternative, CompetitorInfo, SEOInfo, FAQ } from '../../layouts/ComparisonLayout.astro'
+
+const seo: SEOInfo = {
+  title: 'Frontman vs Cursor: Browser vs IDE AI Coding',
+  description:
+    'Cursor is built for engineers who think in code. Frontman is built for people who think in what they see on screen. Here\'s when to use each — and when to use both.',
+}
+
+const competitor: CompetitorInfo = {
+  name: 'Cursor',
+  slug: 'cursor',
+  url: 'https://cursor.com',
+  category: 'DeveloperApplication',
+  description: 'AI-powered code editor based on VS Code with autocomplete, agent mode, and multi-file refactoring.',
+  pricing: {
+    cost: '$0–$200/mo',
+    model: 'Freemium, proprietary',
+    features: [
+      'Hobby: Free — limited agent + tab completions',
+      'Pro: $20/mo — extended agent, unlimited tabs',
+      'Pro+: $60/mo — 3x usage on all models',
+      'Ultra: $200/mo — 20x usage, priority access',
+      'Teams: $40/user/mo — shared usage, SSO',
+      'API key mode available (full BYOK)',
+    ],
+  },
+}
+
+const features: ComparisonFeature[] = [
+  { name: 'Designer/PM friendly', frontman: 'yes', competitor: 'no', frontmanNote: 'Click elements, describe changes — no IDE needed', competitorNote: 'Requires IDE proficiency' },
+  { name: 'Works in the browser', frontman: 'yes', competitor: 'no', frontmanNote: 'Opens alongside your running app', competitorNote: 'VS Code fork — desktop IDE' },
+  { name: 'Click-to-select elements', frontman: 'yes', competitor: 'no', frontmanNote: 'Visual component selection', competitorNote: 'Must describe or find in file tree' },
+  { name: 'Sees live DOM & styles', frontman: 'yes', competitor: 'no', frontmanNote: 'Browser-side MCP server inspects the live page', competitorNote: 'File-only context by default' },
+  { name: 'Sees computed CSS', frontman: 'yes', competitor: 'no', frontmanNote: 'Runtime values, not class names', competitorNote: 'Reads source files; can extend via MCP' },
+  { name: 'Hot reload feedback loop', frontman: 'yes', competitor: 'partial', frontmanNote: 'Instant in browser', competitorNote: "Can trigger builds via agent, doesn't see browser result" },
+  { name: 'Framework-aware', frontman: 'yes', competitor: 'partial', frontmanNote: 'Deep plugin integration with Next.js, Astro, Vite', competitorNote: 'MCP servers, .cursorrules, project context' },
+  { name: 'File-based editing', frontman: 'yes', competitor: 'yes', frontmanNote: 'Edits source files — real code, not overrides', competitorNote: 'Full file system access' },
+  { name: 'Autocomplete', frontman: 'no', competitor: 'yes', competitorNote: 'Tab completion, inline suggestions' },
+  { name: 'Multi-file refactoring', frontman: 'partial', competitor: 'yes', frontmanNote: 'Can edit multiple files, but not its primary workflow', competitorNote: 'Cross-file edits, Composer, agent mode' },
+  { name: 'Terminal integration', frontman: 'no', competitor: 'yes', competitorNote: 'Built-in terminal, agent mode, cloud agents' },
+  { name: 'Backend coding', frontman: 'partial', competitor: 'yes', frontmanNote: 'Can read/write any project file, but frontend-focused', competitorNote: 'Any language, any framework' },
+  { name: 'Open source', frontman: 'yes', competitor: 'no', frontmanNote: 'Apache 2.0 / AGPL-3.0', competitorNote: 'Proprietary' },
+  { name: 'BYOK (bring your own key)', frontman: 'yes', competitor: 'yes', frontmanNote: 'OpenRouter, Anthropic, OpenAI', competitorNote: 'API key mode, bring your own models' },
+  { name: 'Self-hostable', frontman: 'yes', competitor: 'no' },
+]
+
+const faqs: FAQ[] = [
+  {
+    question: 'Can our designers actually use Frontman without learning an IDE?',
+    answer: 'Yes. Frontman runs in the browser alongside your running app — no VS Code, no terminal. Designers click elements they want to change, describe the update in plain English, and see results via hot reload. Every change produces a real source file edit that engineers can review as a normal pull request. The interface is the browser they already know.',
+  },
+  {
+    question: 'Will this break our design system or create code engineers have to clean up?',
+    answer: "No. Frontman edits the same source files your engineers write — real component code, not CSS overrides or a separate layer. Changes go through your existing code review process. Because Frontman integrates as a framework plugin (Next.js, Astro, or Vite), it understands your component structure and source maps. Engineers review and merge like any other PR.",
+  },
+  {
+    question: 'Can Frontman replace Cursor for our engineering team?',
+    answer: "For frontend visual editing — clicking elements, adjusting layout, fixing CSS — yes. For agentic coding workflows, autocomplete, terminal integration, or large codebase refactoring, no. They serve different roles on the team. Many teams use Cursor for backend and general-purpose engineering, and Frontman for cross-functional UI iteration where designers and PMs are involved.",
+  },
+  {
+    question: 'Does Frontman work alongside Cursor?',
+    answer: 'Yes. Engineers use Cursor as their IDE for backend and general coding. Designers and PMs use Frontman in the browser for visual changes. Both edit the same source files. Changes from either tool are reflected through normal file watching and hot reload.',
+  },
+  {
+    question: "What does Frontman see that Cursor doesn't?",
+    answer: "Frontman integrates with your framework as a plugin and runs a browser-side MCP server that inspects the live DOM tree, computed CSS styles (not just class names), viewport layout and spacing, and can take screenshots and emulate different devices. The framework plugin captures console logs, build errors, and resolves source locations via source maps. Cursor reads your source files and doesn't natively see what they render — though it can connect to browser tools via MCP servers, that requires additional setup.",
+  },
+	{
+		question: 'How does pricing work for a team with designers, PMs, and engineers?',
+		answer: "Self-hosting remains available under Frontman's open-source licenses. Hosted Frontman plans are moving to paid subscriptions. You bring your own API keys to Anthropic, OpenAI, or OpenRouter, or sign in with your Claude or ChatGPT subscription via OAuth.",
+	},
+]
+
+const alternatives: Alternative[] = [
+  { name: 'Frontman', slug: '', oneLiner: 'Open-source AI agent in your browser. Designers and PMs click elements, describe changes, ship real code.' },
+  { name: 'Claude Code', slug: 'claude-code', oneLiner: 'Terminal-based AI coding agent from Anthropic. Powerful for backend and full-stack work.' },
+  { name: 'GitHub Copilot', slug: 'copilot', oneLiner: 'AI pair programmer in VS Code and JetBrains. Autocomplete-focused with chat and agent features.' },
+  { name: 'Windsurf', slug: 'windsurf', oneLiner: 'AI-native IDE with Cascade agent for multi-step coding workflows.' },
+  { name: 'Stagewise', slug: 'stagewise', oneLiner: 'Browser-based visual editing toolbar. Lightweight, frontend-focused.' },
+]
+---
+
+<ComparisonLayout
+  seo={seo}
+  competitor={competitor}
+  heroTitle="Frontman vs Cursor"
+  heroSubtitle="Your Whole Team Can Ship UI Changes — Not Just Engineers"
+  features={features}
+  faqs={faqs}
+  alternatives={alternatives}
+>
+  <!-- Hero Summary (GEO Lead — AI-citable first 150 words) -->
+  <Fragment slot="hero-summary">
+    <p>
+      If you have a design system and a growing product team, you know the bottleneck: every spacing tweak, copy change, or component adjustment becomes a ticket for engineering. Designers spec it, PMs prioritize it, and developers implement it days later. The feedback loop is slow and expensive.
+    </p>
+    <p>
+      <a href="https://frontman.sh" class="text-link">Frontman</a> is an open-source AI agent that lives in your browser, right alongside your running app. Designers and PMs click elements, describe changes in plain English, and Frontman edits the actual source files — producing real code diffs engineers can review. No IDE required. It integrates with your framework (Next.js, Astro, or Vite) as a plugin and uses a browser-side MCP server to see live DOM, computed styles, and rendered components.
+    </p>
+    <p>
+      <a href="https://cursor.com" class="text-link" rel="nofollow">Cursor</a> is a commercial AI-powered IDE based on VS Code. It's excellent for engineers — tab completion, agentic coding, multi-file refactoring, terminal integration. But it requires IDE proficiency and doesn't natively see what your app renders in the browser.
+    </p>
+    <p class="summary-emphasis">
+      The core difference: Cursor makes engineers faster in the IDE. Frontman lets your whole team — designers, PMs, and engineers — iterate on UI together in the browser. Many teams use both.
+    </p>
+  </Fragment>
+
+  <!-- Architecture Diagram -->
+  <Fragment slot="architecture-diagram">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" class="w-full max-w-[800px]" role="img" aria-label="Architecture comparison: Frontman works in the browser with live DOM access while Cursor works in the IDE with file system access">
+      <!-- Frontman side -->
+      <text x="200" y="28" text-anchor="middle" fill="#A259FF" font-size="16" font-weight="700" font-family="ui-monospace, monospace">Frontman</text>
+      <rect x="60" y="44" width="280" height="40" rx="8" fill="rgba(162,89,255,0.12)" stroke="#A259FF" stroke-width="1.5"/>
+      <text x="200" y="69" text-anchor="middle" fill="#fafafa" font-size="13" font-family="system-ui">Team (Designers, PMs, Engineers)</text>
+      <line x1="200" y1="84" x2="200" y2="104" stroke="#A259FF" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="200" y="100" text-anchor="middle" fill="#71717a" font-size="10" font-family="system-ui">click &amp; describe</text>
+      <rect x="60" y="108" width="280" height="40" rx="8" fill="rgba(162,89,255,0.08)" stroke="#A259FF" stroke-width="1.5"/>
+      <text x="200" y="133" text-anchor="middle" fill="#A259FF" font-size="13" font-weight="600" font-family="system-ui">Browser (Live App)</text>
+      <line x1="200" y1="148" x2="200" y2="168" stroke="#A259FF" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="200" y="164" text-anchor="middle" fill="#71717a" font-size="10" font-family="system-ui">MCP server</text>
+      <rect x="60" y="172" width="280" height="40" rx="8" fill="rgba(162,89,255,0.08)" stroke="#A259FF" stroke-width="1.5"/>
+      <text x="200" y="197" text-anchor="middle" fill="#A259FF" font-size="13" font-weight="600" font-family="system-ui">Live DOM + Computed Styles</text>
+      <line x1="200" y1="212" x2="200" y2="232" stroke="#A259FF" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="200" y="228" text-anchor="middle" fill="#71717a" font-size="10" font-family="system-ui">source maps</text>
+      <rect x="60" y="236" width="280" height="40" rx="8" fill="rgba(162,89,255,0.06)" stroke="#A259FF" stroke-width="1"/>
+      <text x="200" y="261" text-anchor="middle" fill="#a1a1aa" font-size="13" font-family="system-ui">Source Files (real code edits)</text>
+
+      <!-- Divider -->
+      <line x1="400" y1="20" x2="400" y2="300" stroke="#27272a" stroke-width="1" stroke-dasharray="6"/>
+
+      <!-- Cursor side -->
+      <text x="600" y="28" text-anchor="middle" fill="#71717a" font-size="16" font-weight="700" font-family="ui-monospace, monospace">Cursor</text>
+      <rect x="460" y="44" width="280" height="40" rx="8" fill="rgba(255,255,255,0.06)" stroke="#3f3f46" stroke-width="1.5"/>
+      <text x="600" y="69" text-anchor="middle" fill="#fafafa" font-size="13" font-family="system-ui">Developer</text>
+      <line x1="600" y1="84" x2="600" y2="104" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="600" y="100" text-anchor="middle" fill="#71717a" font-size="10" font-family="system-ui">type &amp; prompt</text>
+      <rect x="460" y="108" width="280" height="40" rx="8" fill="rgba(255,255,255,0.04)" stroke="#3f3f46" stroke-width="1.5"/>
+      <text x="600" y="133" text-anchor="middle" fill="#a1a1aa" font-size="13" font-weight="600" font-family="system-ui">VS Code IDE</text>
+      <line x1="600" y1="148" x2="600" y2="168" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="600" y="164" text-anchor="middle" fill="#71717a" font-size="10" font-family="system-ui">file access</text>
+      <rect x="460" y="172" width="280" height="40" rx="8" fill="rgba(255,255,255,0.04)" stroke="#3f3f46" stroke-width="1.5"/>
+      <text x="600" y="197" text-anchor="middle" fill="#a1a1aa" font-size="13" font-weight="600" font-family="system-ui">File System + AST</text>
+      <line x1="600" y1="212" x2="600" y2="232" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="600" y="228" text-anchor="middle" fill="#71717a" font-size="10" font-family="system-ui">direct edits</text>
+      <rect x="460" y="236" width="280" height="40" rx="8" fill="rgba(255,255,255,0.03)" stroke="#3f3f46" stroke-width="1"/>
+      <text x="600" y="261" text-anchor="middle" fill="#a1a1aa" font-size="13" font-family="system-ui">Source Files (real code edits)</text>
+
+      <!-- Highlight callout -->
+      <rect x="62" y="288" width="276" height="24" rx="4" fill="rgba(162,89,255,0.15)"/>
+      <text x="200" y="304" text-anchor="middle" fill="#A259FF" font-size="11" font-weight="600" font-family="system-ui">Sees what users see</text>
+      <rect x="462" y="288" width="276" height="24" rx="4" fill="rgba(255,255,255,0.04)"/>
+      <text x="600" y="304" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600" font-family="system-ui">Sees what developers write</text>
+    </svg>
+  </Fragment>
+
+  <!-- What Cursor Does Well -->
+  <Fragment slot="competitor-strengths">
+    <p>Cursor makes developers faster if you already live in an IDE. It's popular for good reason.</p>
+    <p><strong>Autocomplete is best-in-class.</strong> Tab completion understands your codebase, predicts multi-line edits, and learns from your patterns. For raw typing speed, nothing in this comparison comes close.</p>
+    <p><strong>Agent mode is powerful.</strong> Cursor's agent can plan multi-step changes, run terminal commands, interpret output, and iterate on errors — all within the IDE. Cloud agents and background agents let work continue asynchronously. Frontman's AI agent is focused on browser-visible changes, not general-purpose coding workflows.</p>
+    <p><strong>Multi-file refactoring works.</strong> Cursor's Composer and agent mode can rename a prop across 15 files, update imports, and fix type errors in one pass. Frontman can edit multiple files, but it's not its primary workflow.</p>
+    <p><strong>Backend and general-purpose coding.</strong> Cursor handles Python, Go, Rust, SQL, infrastructure-as-code — any language, any project. Frontman is frontend-focused. It can read and write any project file, but its strengths are in visual editing where browser context matters.</p>
+    <p><strong>Terminal integration.</strong> Cursor's terminal agent can run commands, read output, and fix errors automatically. Frontman has no terminal — it captures console logs and build errors from the dev server, but cannot run arbitrary commands.</p>
+    <p>Cursor supports MCP servers, allowing it to connect to external tools, databases, APIs, and even browser automation. Combined with .cursorrules for project-specific context, this makes Cursor highly customizable.</p>
+    <p>Cursor has millions of users, extensive documentation, and a mature extension ecosystem inherited from VS Code.</p>
+  </Fragment>
+
+  <!-- Where Frontman Is Different -->
+  <Fragment slot="frontman-differentiators">
+    <p><strong>Your whole team can touch the UI.</strong> Designers click the element that needs work, describe the change in plain English, and Frontman edits the actual source files. PMs can adjust copy, spacing, or component props without filing a ticket. Engineers review the diff like any other PR. Everyone works from the same running app — no Figma-to-code translation step, no "can you move this 4px to the left" Slack threads.</p>
+    <p><strong>It sees what the browser sees.</strong> Cursor reads your JSX files, but by default it has never seen what they render. It doesn't know that your hero section overflows at 768px, that the computed font size is 18px not 16px, or that a sibling component's margin is pushing your layout. Frontman integrates with your framework as a plugin and runs a browser-side MCP server that inspects live DOM, computed CSS, viewport layout, and rendered component hierarchy. When you click an element, Frontman resolves the source location via source maps and knows exactly which file, component, and line rendered it.</p>
+    <p><strong>Click-to-edit workflow.</strong> Instead of describing which file to open, you click the element you want to change. The AI already knows the component, its source location, its styles, and its context in the rendered page. "Make this card's shadow more subtle" works because Frontman can see the card.</p>
+    <p><strong>Hot reload closes the feedback loop.</strong> Frontman edits actual source files, and the framework's built-in HMR handles live reloading automatically. Edit, see result, edit again happens in the browser without switching windows. A designer can iterate through three variations in the time it takes to write one Jira ticket.</p>
+    <p><strong>Real code, not overrides.</strong> Every change Frontman makes is a source file edit — the same code your engineers write by hand. No visual-editor CSS overrides, no separate layer to maintain. Changes go through your existing review process and ship like any other commit. Your design system stays clean.</p>
+	<p><strong>Open source and BYOK.</strong> The client libraries are Apache 2.0 and the server is AGPL-3.0, so self-hosting remains available. Hosted Frontman plans are moving to paid subscriptions. You bring your own API keys to Anthropic, OpenAI, or OpenRouter, or sign in with your Claude or ChatGPT subscription via OAuth.</p>
+  </Fragment>
+
+  <!-- Who Should Use Cursor -->
+  <Fragment slot="who-should-use-competitor">
+    <p>Cursor is the better choice for engineers who want AI in their IDE. Specifically:</p>
+    <ul>
+      <li><strong>Backend developers</strong> working in Python, Go, Rust, or any non-frontend language</li>
+      <li><strong>Large codebase refactoring</strong> — renaming across dozens of files, updating APIs, migrating patterns</li>
+      <li><strong>Agentic coding workflows</strong> — if you want the AI to plan, execute, and iterate across files and terminal</li>
+      <li><strong>Autocomplete-dependent workflows</strong> — if inline suggestions are core to how you code</li>
+      <li><strong>Full-stack work</strong> where you move between frontend and backend in the same session</li>
+      <li><strong>Teams standardized on VS Code</strong> — Cursor inherits the entire VS Code extension ecosystem</li>
+    </ul>
+  </Fragment>
+
+  <!-- Who Should Use Frontman -->
+  <Fragment slot="who-should-use-frontman">
+    <p>Frontman is built for product teams where UI iteration is a bottleneck — not just individual developers. Specifically:</p>
+    <ul>
+      <li><strong>Design system teams at growing startups</strong> — your system is live, your components are real, and you need designers and engineers iterating on them together without a Figma-to-ticket-to-PR bottleneck</li>
+      <li><strong>Designers who want to iterate directly on the product</strong> — click elements in the running app, describe changes, and see results instantly. No IDE, no terminal, no waiting for engineering capacity</li>
+      <li><strong>PMs who ship small UI changes themselves</strong> — update copy, adjust spacing, tweak component props. Every change is a real code diff your engineers can review</li>
+      <li><strong>Engineering leads reducing design-to-code handoff friction</strong> — fewer "make it match the Figma" tickets, more direct iteration on the actual product</li>
+      <li><strong>Teams using Next.js, Astro, or Vite</strong> — deep framework plugin integration means Frontman understands your component structure, not just file contents</li>
+      <li><strong>Companies with security or compliance requirements</strong> — open source (Apache 2.0 / AGPL-3.0), self-hostable, BYOK. Free during beta with team pricing coming soon</li>
+    </ul>
+    <p>Many teams use both tools. Engineers use Cursor for backend work, refactoring, and general-purpose coding. The broader product team uses Frontman for visual iteration in the browser.</p>
+    <p>For a deeper technical comparison including Claude Code, read our <a href="/blog/frontman-vs-cursor-vs-claude-code/" class="text-link">full comparison of Frontman, Cursor, and Claude Code</a>. Also see: <a href="/vs/stagewise/" class="text-link">Frontman vs Stagewise</a> for a comparison with another browser-based tool.</p>
+  </Fragment>
+</ComparisonLayout>

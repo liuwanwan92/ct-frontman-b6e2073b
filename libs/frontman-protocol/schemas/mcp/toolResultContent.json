@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "type": {
+      "enum": [
+        "text",
+        "image",
+        "resource"
+      ]
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "type",
+    "text"
+  ]
+}

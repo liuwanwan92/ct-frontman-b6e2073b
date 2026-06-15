@@ -1,0 +1,16 @@
+{
+	"name": "@frontman/logs",
+	"version": "0.1.1",
+	"license": "Apache-2.0",
+	"type": "module",
+	"private": true,
+	"dependencies": {
+		"@rescript/runtime": "12.2.0"
+	},
+	"devDependencies": {
+		"rescript": "catalog:",
+		"rescript-vitest": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"name": "@frontman-ai/astro",
+	"namespace": true,
+	"reanalyze": {
+		"analysis": ["dce"],
+		"suppress": [],
+		"unsuppress": [],
+		"transitive": false
+	},
+	"sources": [
+		{
+			"dir": "src",
+			"subdirs": true
+		},
+		{
+			"dir": "test",
+			"subdirs": true,
+			"type": "dev"
+		}
+	],
+	"package-specs": [
+		{
+			"module": "esmodule",
+			"in-source": true,
+			"suffix": ".res.mjs"
+		}
+	],
+	"ppx-flags": ["sury-ppx/bin"],
+	"dev-dependencies": ["rescript-vitest"],
+	"dependencies": [
+		"@rescript/webapi",
+		"sury",
+		"@frontman-ai/frontman-protocol",
+		"@frontman-ai/frontman-core",
+		"@frontman/bindings"
+	],
+	"jsx": {
+		"version": 4
+	}
+}

@@ -1,0 +1,78 @@
+{
+	"name": "@frontman-ai/astro",
+	"version": "1.0.0",
+	"description": "Astro integration for Frontman",
+	"license": "Apache-2.0",
+	"author": "Frontman AI",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/frontman-ai/frontman.git",
+		"directory": "libs/frontman-astro"
+	},
+	"homepage": "https://frontman.sh",
+	"bugs": {
+		"url": "https://github.com/frontman-ai/frontman/issues"
+	},
+	"keywords": [
+		"astro",
+		"astro-integration",
+		"withastro",
+		"frontman",
+		"devtools",
+		"dev-toolbar",
+		"ai",
+		"browser",
+		"visual-editing",
+		"developer-tools",
+		"frontend",
+		"development"
+	],
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./index.d.ts",
+	"exports": {
+		".": {
+			"types": "./index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./integration": "./dist/integration.js",
+		"./toolbar": "./dist/toolbar.js"
+	},
+	"files": [
+		"dist",
+		"index.d.ts",
+		"README.md"
+	],
+	"scripts": {
+		"build:rescript": "rescript build",
+		"build:bundle": "tsup",
+		"build": "yarn build:rescript && yarn build:bundle"
+	},
+	"engines": {
+		"node": ">=18.0.0"
+	},
+	"dependencies": {
+		"chrome-launcher": "^1.1.2",
+		"lighthouse": "^13.3.0"
+	},
+	"peerDependencies": {
+		"astro": "^5.0.0 || ^6.0.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"devDependencies": {
+		"@frontman-ai/frontman-core": "*",
+		"@frontman-ai/frontman-protocol": "*",
+		"@frontman/bindings": "*",
+		"@rescript/runtime": "12.2.0",
+		"@rescript/webapi": "*",
+		"dom-element-to-component-source": "0.5.0",
+		"rescript": "catalog:",
+		"rescript-vitest": "catalog:",
+		"sury": "catalog:",
+		"tsup": "^8.0.0",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

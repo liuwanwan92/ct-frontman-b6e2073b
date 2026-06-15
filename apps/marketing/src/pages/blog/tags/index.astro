@@ -1,0 +1,24 @@
+---
+// Blog Tags Page
+// ------------
+// Description: The blog tags page.
+
+// Components
+// - Layout
+import Layout from '../../../layouts/Layout.astro'
+// - UI
+import Hero from '../../../components/blocks/hero/PageHeader.astro'
+import BlogPosts from '../../../components/blocks/blog/BlogPosts.astro'
+
+// Data
+import { getCollection } from 'astro:content'
+const allPosts = await getCollection('blog')
+---
+
+<Layout
+	title="Frontman | Blog Tags"
+	description="Browse all blog post tags on the Frontman blog. Find articles by topic — AI coding, browser tools, frontend development, and more."
+>
+	<Hero title="Tags" />
+	<BlogPosts data={allPosts} />
+</Layout>

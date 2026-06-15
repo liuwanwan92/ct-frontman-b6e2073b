@@ -1,0 +1,109 @@
+---
+// /vs/ — Comparison Hub Page
+// Lists all Frontman comparison pages for internal linking and SEO
+
+import Layout from '../../layouts/Layout.astro'
+
+const SEO = {
+	title: 'Frontman vs AI Coding Tools (2026)',
+	description:
+		'Compare Frontman with OpenClaw, Cursor, Claude Code, Copilot, Windsurf, Stagewise, and v0. Feature tables, workflow trade-offs, and architecture differences.'
+}
+
+const comparisons = [
+	{
+		title: 'Frontman vs OpenClaw',
+		href: '/vs/openclaw/',
+		description: 'OpenClaw is a general-purpose AI agent with 250K+ stars. Frontman is a specialized frontend visual editor. They work together — Frontman is available as an OpenClaw skill for browser-based UI editing with component tree awareness and hot reload.',
+		tags: ['AI Agent', 'OpenClaw Skill', 'Complementary']
+	},
+	{
+		title: 'Frontman vs Cursor',
+		href: '/vs/cursor/',
+		description: 'AI-powered IDE vs browser-based AI agent. Cursor offers autocomplete, agent mode, and terminal integration. Frontman sees the live DOM, computed CSS, and rendered output. Different tools for different problems.',
+		tags: ['IDE', 'Agent Mode', 'Autocomplete']
+	},
+	{
+		title: 'Frontman vs Claude Code',
+		href: '/vs/claude-code/',
+		description: 'Anthropic\'s terminal-native agentic coding tool vs Frontman\'s browser-based approach. Claude Code runs shell commands, handles git workflows, and spawns sub-agents. Frontman sees the rendered page and lets you click elements to edit code.',
+		tags: ['Terminal', 'Agentic', 'Anthropic']
+	},
+	{
+		title: 'Frontman vs GitHub Copilot',
+		href: '/vs/copilot/',
+		description: 'GitHub\'s AI coding assistant vs Frontman\'s browser-based approach. Copilot lives in your IDE with inline suggestions and agent mode. Frontman lives in your browser with visual editing and framework integration.',
+		tags: ['IDE', 'Autocomplete', 'GitHub Integration']
+	},
+	{
+		title: 'Frontman vs Windsurf',
+		href: '/vs/windsurf/',
+		description: 'A VS Code fork with an embedded browser preview panel vs browser middleware. Windsurf brings a preview browser into the IDE. Frontman puts the AI agent into your real browser with framework-level runtime context.',
+		tags: ['IDE', 'Browser Preview', 'Cognition']
+	},
+	{
+		title: 'Frontman vs Stagewise',
+		href: '/vs/stagewise/',
+		description: 'Two browser-based AI tools with different architectures. Stagewise is a zero-install CLI overlay that bridges to IDE agents. Frontman installs as framework middleware with its own self-contained agent and deeper runtime context.',
+		tags: ['Browser-Based', 'Zero Install', 'IDE Bridge']
+	},
+	{
+		title: 'Frontman vs v0',
+		href: '/vs/v0/',
+		description: 'v0 generates new UI in a sandbox from text prompts and Figma imports. Frontman edits your real running app in the browser with full DOM, CSS, and component-tree context. Different tools for different stages of the workflow.',
+		tags: ['Generative UI', 'Sandbox', 'Figma Import']
+	},
+	{
+		title: 'Frontman vs Bolt.new',
+		href: '/vs/bolt/',
+		description: 'Bolt.new generates full-stack apps from prompts in a WebContainer sandbox. Frontman edits your existing codebase by seeing your real running app in the browser. Different tools for different stages.',
+		tags: ['Generative', 'WebContainer', 'Full-Stack']
+	},
+	{
+		title: 'Frontman vs Lovable',
+		href: '/vs/lovable/',
+		description: 'Lovable generates complete apps from prompts for non-coders. Frontman edits existing codebases for developers who want AI that sees their running app. Different audiences, different tools.',
+		tags: ['Generative', 'No-Code', 'Full-Stack']
+	},
+	{
+		title: 'Frontman vs Onlook',
+		href: '/vs/onlook/',
+		description: 'Onlook is a Figma-like visual editor that outputs React code in a sandbox. Frontman hooks into your actual dev server as middleware. Design tool vs dev tool — different architectures for different audiences.',
+		tags: ['Design Tool', 'Visual Editor', 'Open Source']
+	}
+]
+
+const comparisonCardClass =
+	'group block rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 no-underline transition-colors hover:border-primary-500/40 hover:bg-primary-500/[0.06] md:p-8'
+---
+
+<Layout title={SEO.title} description={SEO.description}>
+	<section class="flex justify-center bg-[#09090b] px-5 pb-9 pt-12 text-zinc-50 md:px-6 md:pb-12 md:pt-20">
+		<div class="w-full max-w-[720px]">
+			<p class="mb-3 font-mono text-[13px] uppercase tracking-[0.12em] text-primary-500">Comparisons</p>
+			<h1 class="mb-4 text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-zinc-50 md:text-[48px]">
+				Frontman vs Other AI Coding Tools
+			</h1>
+			<p class="text-[18px] leading-[1.6] text-zinc-300">
+				Honest, detailed comparisons with other AI coding tools. We show what each tool does well, where Frontman is different, and who should use what.
+			</p>
+		</div>
+	</section>
+
+	<section class="flex justify-center bg-[#09090b] px-5 pb-12 pt-4 md:px-6 md:pb-20 md:pt-6">
+		<div class="flex w-full max-w-[720px] flex-col gap-5">
+			{comparisons.map((comp) => (
+				<a href={comp.href} class={comparisonCardClass}>
+					<h2 class="mb-3 text-[20px] font-bold tracking-[-0.01em] text-zinc-50 md:text-[24px]">{comp.title}</h2>
+						<p class="mb-4 text-[16px] leading-[1.6] text-zinc-300">{comp.description}</p>
+					<div class="mb-4 flex flex-wrap gap-2">
+						{comp.tags.map((tag) => (
+							<span class="rounded-md bg-white/[0.06] px-2.5 py-1 text-[12px] tracking-[0.02em] text-zinc-300">{tag}</span>
+						))}
+					</div>
+					<span class="text-[15px] font-medium text-primary-500 group-hover:underline group-hover:underline-offset-3">Read comparison &rarr;</span>
+				</a>
+			))}
+		</div>
+	</section>
+</Layout>

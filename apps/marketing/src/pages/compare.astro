@@ -1,0 +1,415 @@
+---
+// /compare — Master Comparison Hub
+// Pillar page for "AI coding tools comparison" queries
+// Links to all individual /vs/ pages, provides the full matrix view
+
+import Layout from '../layouts/Layout.astro'
+import Button from '../components/ui/Button.astro'
+
+const SEO = {
+	title: 'Frontman vs Cursor vs Copilot | AI Tool Comparison',
+	description:
+		'Side-by-side matrix of 6 AI coding tools: Frontman, Cursor, Claude Code, Copilot, Windsurf, Stagewise. Features, pricing, BYOK support, and architecture compared.'
+}
+
+// Master comparison matrix data
+type ToolStatus = 'yes' | 'no' | 'partial' | 'n/a'
+
+type Tool = {
+	name: string
+	slug: string
+	category: string
+	description: string
+}
+
+const tools: Tool[] = [
+	{ name: 'Frontman', slug: '', category: 'Browser Middleware', description: 'Open-source AI agent in your browser' },
+	{ name: 'Cursor', slug: 'cursor', category: 'AI IDE', description: 'VS Code fork with AI agent' },
+	{ name: 'Claude Code', slug: 'claude-code', category: 'Terminal Agent', description: 'Anthropic\'s agentic coding tool' },
+	{ name: 'GitHub Copilot', slug: 'copilot', category: 'IDE Assistant', description: 'GitHub\'s AI coding assistant' },
+	{ name: 'Windsurf', slug: 'windsurf', category: 'AI IDE', description: 'VS Code fork by Cognition' },
+	{ name: 'Stagewise', slug: 'stagewise', category: 'Browser Overlay', description: 'CLI overlay that bridges to IDE agents' },
+]
+
+type MatrixFeature = {
+	name: string
+	values: Record<string, ToolStatus>
+}
+
+const matrixFeatures: MatrixFeature[] = [
+	{
+		name: 'Sees live DOM',
+		values: { 'Frontman': 'yes', 'Cursor': 'no', 'Claude Code': 'partial', 'GitHub Copilot': 'no', 'Windsurf': 'partial', 'Stagewise': 'yes' }
+	},
+	{
+		name: 'Sees computed CSS',
+		values: { 'Frontman': 'yes', 'Cursor': 'no', 'Claude Code': 'no', 'GitHub Copilot': 'no', 'Windsurf': 'partial', 'Stagewise': 'partial' }
+	},
+	{
+		name: 'Click-to-select elements',
+		values: { 'Frontman': 'yes', 'Cursor': 'no', 'Claude Code': 'no', 'GitHub Copilot': 'no', 'Windsurf': 'yes', 'Stagewise': 'yes' }
+	},
+	{
+		name: 'Framework-aware (component tree)',
+		values: { 'Frontman': 'yes', 'Cursor': 'partial', 'Claude Code': 'no', 'GitHub Copilot': 'no', 'Windsurf': 'no', 'Stagewise': 'no' }
+	},
+	{
+		name: 'Hot reload feedback loop',
+		values: { 'Frontman': 'yes', 'Cursor': 'partial', 'Claude Code': 'no', 'GitHub Copilot': 'partial', 'Windsurf': 'partial', 'Stagewise': 'partial' }
+	},
+	{
+		name: 'Autocomplete',
+		values: { 'Frontman': 'no', 'Cursor': 'yes', 'Claude Code': 'no', 'GitHub Copilot': 'yes', 'Windsurf': 'yes', 'Stagewise': 'no' }
+	},
+	{
+		name: 'Agent mode',
+		values: { 'Frontman': 'yes', 'Cursor': 'yes', 'Claude Code': 'yes', 'GitHub Copilot': 'yes', 'Windsurf': 'yes', 'Stagewise': 'partial' }
+	},
+	{
+		name: 'Terminal integration',
+		values: { 'Frontman': 'no', 'Cursor': 'yes', 'Claude Code': 'yes', 'GitHub Copilot': 'yes', 'Windsurf': 'yes', 'Stagewise': 'no' }
+	},
+	{
+		name: 'Multi-file refactoring',
+		values: { 'Frontman': 'partial', 'Cursor': 'yes', 'Claude Code': 'yes', 'GitHub Copilot': 'yes', 'Windsurf': 'yes', 'Stagewise': 'no' }
+	},
+	{
+		name: 'Backend coding',
+		values: { 'Frontman': 'partial', 'Cursor': 'yes', 'Claude Code': 'yes', 'GitHub Copilot': 'yes', 'Windsurf': 'yes', 'Stagewise': 'no' }
+	},
+	{
+		name: 'Open source',
+		values: { 'Frontman': 'yes', 'Cursor': 'no', 'Claude Code': 'no', 'GitHub Copilot': 'no', 'Windsurf': 'no', 'Stagewise': 'yes' }
+	},
+	{
+		name: 'BYOK (bring your own key)',
+		values: { 'Frontman': 'yes', 'Cursor': 'yes', 'Claude Code': 'partial', 'GitHub Copilot': 'no', 'Windsurf': 'no', 'Stagewise': 'partial' }
+	},
+	{
+		name: 'Self-hostable',
+		values: { 'Frontman': 'yes', 'Cursor': 'no', 'Claude Code': 'no', 'GitHub Copilot': 'no', 'Windsurf': 'no', 'Stagewise': 'no' }
+	},
+	{
+		name: 'Works in the browser',
+		values: { 'Frontman': 'yes', 'Cursor': 'no', 'Claude Code': 'partial', 'GitHub Copilot': 'no', 'Windsurf': 'no', 'Stagewise': 'yes' }
+	},
+	{
+		name: 'No IDE required',
+		values: { 'Frontman': 'yes', 'Cursor': 'no', 'Claude Code': 'yes', 'GitHub Copilot': 'no', 'Windsurf': 'no', 'Stagewise': 'yes' }
+	},
+	{
+		name: 'MCP support',
+		values: { 'Frontman': 'yes', 'Cursor': 'yes', 'Claude Code': 'yes', 'GitHub Copilot': 'partial', 'Windsurf': 'yes', 'Stagewise': 'no' }
+	},
+]
+
+// Pricing data
+const pricing = [
+	{ name: 'Frontman', price: 'Free', model: 'Open source, BYOK', detail: 'You pay your LLM provider only' },
+	{ name: 'Cursor', price: '$0–$200/mo', model: 'Freemium', detail: 'Free tier limited; Pro $20/mo' },
+	{ name: 'Claude Code', price: '$20–$200/mo', model: 'Subscription', detail: 'No free tier for Claude Code' },
+	{ name: 'GitHub Copilot', price: '$0–$39/mo', model: 'Freemium', detail: 'Free: 50 chats, 2k completions/mo' },
+	{ name: 'Windsurf', price: '$0–$30/mo', model: 'Freemium', detail: 'Free: 25 credits/mo' },
+	{ name: 'Stagewise', price: 'Free–$20/mo', model: 'Freemium', detail: 'Free: 10 prompts/day' },
+]
+
+// FAQ data
+const faqs = [
+	{
+		question: 'What makes Frontman different from all these tools?',
+		answer: 'Frontman is the only tool on this list that runs as framework middleware inside your dev server. It hooks into Next.js, Astro, or Vite as a plugin, which gives the AI agent access to the live DOM, computed CSS, the framework component tree (React, Vue, Svelte), server-side routes, and compilation errors. Other tools either read source files from an IDE (Cursor, Copilot, Windsurf), work from a terminal (Claude Code), or see a shallow DOM snapshot (Stagewise). Frontman sees the full runtime context.'
+	},
+	{
+		question: 'Can I use Frontman alongside these other tools?',
+		answer: 'Yes. Frontman runs in your browser and edits source files. You can use any IDE (Cursor, VS Code, Windsurf, JetBrains) and any terminal tool (Claude Code) alongside it. They all edit the same files, and hot reload keeps everything in sync. The typical workflow is: IDE-based tool for backend and refactoring, Frontman for visual frontend work.'
+	},
+	{
+		question: 'Which tool should I use if I only pick one?',
+		answer: 'If you primarily do frontend work on Next.js, Astro, or Vite projects and want the AI to see what the page looks like: Frontman. If you need a full IDE with autocomplete for any language: Cursor or Windsurf. If you want a terminal-native agent for complex multi-file tasks: Claude Code. If you want inline autocomplete integrated into GitHub: Copilot. These tools are better together than alone.'
+	},
+	{
+		question: 'Is Frontman free?',
+		answer: 'Self-hosting remains free under the open-source licenses. The client libraries are Apache 2.0 and the server is AGPL-3.0. You bring your own API keys to Claude, ChatGPT, OpenRouter, or any OpenAI-compatible provider and pay those providers directly. Hosted Frontman plans are moving to paid subscriptions.'
+	}
+]
+
+const faqJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	"mainEntity": faqs.map((faq) => ({
+		"@type": "Question",
+		"name": faq.question,
+		"acceptedAnswer": {
+			"@type": "Answer",
+			"text": faq.answer
+		}
+	}))
+}
+
+const textLinkClass =
+	'text-primary-500 underline underline-offset-2 transition-colors hover:text-primary-400'
+const darkSectionTitleClass = 'mb-3 text-[24px] font-bold tracking-[-0.02em] text-zinc-50 md:text-[32px]'
+const lightSectionTitleClass = 'mb-3 text-[24px] font-bold tracking-[-0.02em] text-zinc-950 md:text-[32px]'
+const darkSectionDescriptionClass = 'mb-8 text-[17px] leading-[1.6] text-zinc-300'
+const darkSectionIntroClass = 'mb-8 text-[17px] leading-[1.6] text-zinc-300'
+const categoryCardClass = 'rounded-xl border border-white/[0.08] bg-white/[0.03] p-6'
+const matrixFeatureHeaderClass =
+	'sticky left-0 z-10 border-b border-white/10 bg-[#09090b] px-4 py-3 text-left text-sm font-semibold uppercase tracking-wider text-white/40'
+const matrixToolHeaderClass =
+	'min-w-[120px] border-b border-white/10 px-3 py-3 text-center text-sm font-bold text-white/70'
+const matrixToolHeaderHighlightedClass =
+	`${matrixToolHeaderClass} border-t-[3px] border-primary-500 bg-primary-500/10 text-primary-500`
+const matrixFeatureCellClass =
+	'sticky left-0 z-10 border-b border-white/5 bg-[#09090b] px-4 py-3 text-left text-sm text-white/85'
+const matrixStatusCellClass = 'border-b border-white/5 px-3 py-3 text-center'
+const matrixStatusCellHighlightedClass = `${matrixStatusCellClass} bg-primary-500/[0.06]`
+const statusYesClass = 'inline-block text-green-500'
+const statusNoClass = 'inline-block text-red-500'
+const statusPartialClass = 'inline-block text-amber-500'
+const pricingHeaderClass =
+	'border-b-2 border-zinc-200 px-4 py-3 text-left text-[13px] font-semibold uppercase tracking-[0.05em] text-zinc-700'
+const pricingCellClass = 'border-b border-zinc-100 px-4 py-[14px] text-[15px] text-zinc-700'
+const pricingCellHighlightedClass = `${pricingCellClass} bg-primary-500/[0.04]`
+const linkCardClass =
+	'group block rounded-xl border border-white/[0.08] bg-white/[0.03] p-6 no-underline transition-colors hover:border-primary-500/40 hover:bg-primary-500/[0.06]'
+---
+
+<Layout title={SEO.title} description={SEO.description}>
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+	<!-- Hero -->
+	<section class="flex justify-center bg-[#09090b] px-5 pb-12 pt-20 text-zinc-50 md:px-6 md:pb-12 max-md:pt-12">
+		<div class="w-full max-w-[800px]">
+			<p class="mb-3 font-mono text-[13px] uppercase tracking-[0.12em] text-primary-500">Comparison</p>
+			<h1 class="mb-4 text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-zinc-50 md:text-[48px]">
+				AI Coding Tools Compared
+			</h1>
+			<p class="mb-6 text-[20px] leading-[1.5] text-zinc-300">
+				How Frontman stacks up against Cursor, Claude Code, GitHub Copilot, Windsurf, and Stagewise. Feature matrix, pricing, and architecture differences.
+			</p>
+			<p class="text-[17px] leading-[1.7] text-zinc-300">
+				<a href="https://frontman.sh" class={textLinkClass}>Frontman</a> is an open-source AI coding agent that runs as framework middleware in your browser. It hooks into Next.js, Astro, or Vite, sees the live DOM and computed CSS via a browser-side MCP server, and lets you click elements to edit their source code with hot reload. The tools below approach AI-assisted coding from different directions. This page shows where they overlap and where they don't.
+			</p>
+		</div>
+	</section>
+
+	<!-- Quick Category Overview -->
+	<section class="flex justify-center bg-[#09090b] px-5 pb-16 pt-12 md:px-6 md:pt-12">
+		<div class="w-full max-w-[1000px]">
+			<h2 class={darkSectionTitleClass}>Tool Categories</h2>
+			<p class={darkSectionDescriptionClass}>
+				These tools are not all the same kind of thing. Understanding the category helps you pick the right one.
+			</p>
+			<div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
+				<div class={`${categoryCardClass} border-primary-500/40 bg-primary-500/[0.06]`}>
+					<h3 class="mb-1 text-[14px] font-semibold uppercase tracking-[0.05em] text-primary-500">Browser Middleware</h3>
+					<p class="mb-2 text-[18px] font-bold text-zinc-50">Frontman</p>
+					<p class="m-0 text-[15px] leading-[1.6] text-zinc-300">
+						Installs as a framework plugin. Runs inside your dev server. Sees the rendered page from the inside: component tree, computed styles, routes, logs.
+					</p>
+				</div>
+				<div class={categoryCardClass}>
+				<h3 class="mb-1 text-[14px] font-semibold uppercase tracking-[0.05em] text-zinc-300">AI IDEs</h3>
+					<p class="mb-2 text-[18px] font-bold text-zinc-50">Cursor, Windsurf</p>
+				<p class="m-0 text-[15px] leading-[1.6] text-zinc-300">
+						VS Code forks with built-in AI agents, autocomplete, and terminal integration. Work from file context. Windsurf adds an embedded browser preview panel.
+					</p>
+				</div>
+				<div class={categoryCardClass}>
+				<h3 class="mb-1 text-[14px] font-semibold uppercase tracking-[0.05em] text-zinc-300">Terminal Agent</h3>
+					<p class="mb-2 text-[18px] font-bold text-zinc-50">Claude Code</p>
+				<p class="m-0 text-[15px] leading-[1.6] text-zinc-300">
+						Runs in your terminal or IDE. Reads the full codebase, edits files, runs commands, handles git. Language-agnostic. Chrome extension (beta) for limited browser access.
+					</p>
+				</div>
+				<div class={categoryCardClass}>
+				<h3 class="mb-1 text-[14px] font-semibold uppercase tracking-[0.05em] text-zinc-300">IDE Assistant</h3>
+					<p class="mb-2 text-[18px] font-bold text-zinc-50">GitHub Copilot</p>
+				<p class="m-0 text-[15px] leading-[1.6] text-zinc-300">
+						IDE extension with inline autocomplete, agent mode, and code review. Works across any language. Integrated into the GitHub platform for PRs and issues.
+					</p>
+				</div>
+				<div class={categoryCardClass}>
+				<h3 class="mb-1 text-[14px] font-semibold uppercase tracking-[0.05em] text-zinc-300">Browser Overlay</h3>
+					<p class="mb-2 text-[18px] font-bold text-zinc-50">Stagewise</p>
+				<p class="m-0 text-[15px] leading-[1.6] text-zinc-300">
+						Zero-install CLI overlay injected into the browser. Bridges to IDE agents (Cursor, Copilot, etc.) or uses a built-in agent with prompt limits.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Full Feature Matrix -->
+	<section class="flex justify-center bg-[#09090b] px-5 py-16 md:px-6">
+		<div class="w-full max-w-[1100px]">
+			<h2 class={darkSectionTitleClass}>Full Feature Matrix</h2>
+			<p class={darkSectionDescriptionClass}>How each tool handles 16 capabilities that matter for AI-assisted development.</p>
+
+			<div class="overflow-x-auto [-webkit-overflow-scrolling:touch]">
+				<table class="w-full min-w-[800px] border-separate border-spacing-0">
+					<caption class="sr-only">AI coding tools feature matrix</caption>
+					<thead>
+						<tr>
+							<th scope="col" class={matrixFeatureHeaderClass}>Feature</th>
+							{tools.map((tool) => (
+								<th scope="col" class={tool.slug === '' ? matrixToolHeaderHighlightedClass : matrixToolHeaderClass}>
+									{tool.slug ? (
+										<a href={`/vs/${tool.slug}/`} class="text-inherit no-underline hover:underline hover:underline-offset-2">{tool.name}</a>
+									) : (
+										<span>{tool.name}</span>
+									)}
+								</th>
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{matrixFeatures.map((feature) => (
+							<tr>
+								<th scope="row" class={matrixFeatureCellClass}>{feature.name}</th>
+								{tools.map((tool) => {
+									const status = feature.values[tool.name] || 'n/a'
+									return (
+										<td class={tool.slug === '' ? matrixStatusCellHighlightedClass : matrixStatusCellClass}>
+											{status === 'yes' && (
+												<svg class={statusYesClass} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-label="Yes"><polyline points="20 6 9 17 4 12"></polyline></svg>
+											)}
+											{status === 'no' && (
+												<svg class={statusNoClass} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-label="No"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+											)}
+											{status === 'partial' && (
+												<svg class={statusPartialClass} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" aria-label="Partial"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+											)}
+											{status === 'n/a' && (
+						<span class="text-[14px] text-zinc-300" aria-label="Not applicable">&mdash;</span>
+											)}
+										</td>
+									)
+								})}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="mt-4 flex gap-6 border-t border-white/5 pt-4 max-md:flex-wrap">
+			<span class="flex items-center gap-1.5 text-[13px] text-zinc-300"><svg class={statusYesClass} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Yes</span>
+			<span class="flex items-center gap-1.5 text-[13px] text-zinc-300"><svg class={statusPartialClass} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg> Partial</span>
+			<span class="flex items-center gap-1.5 text-[13px] text-zinc-300"><svg class={statusNoClass} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Pricing Comparison -->
+	<section class="flex justify-center bg-zinc-50 px-5 py-16 text-zinc-950 md:px-6">
+		<div class="w-full max-w-[1000px]">
+			<h2 class={lightSectionTitleClass}>Pricing at a Glance</h2>
+			<div class="overflow-x-auto">
+				<table class="w-full border-collapse">
+					<caption class="sr-only">Pricing comparison across AI coding tools</caption>
+					<thead>
+						<tr>
+							<th scope="col" class={pricingHeaderClass}>Tool</th>
+							<th scope="col" class={pricingHeaderClass}>Price</th>
+							<th scope="col" class={pricingHeaderClass}>Model</th>
+							<th scope="col" class={pricingHeaderClass}>Note</th>
+						</tr>
+					</thead>
+					<tbody>
+						{pricing.map((p) => (
+							<tr>
+								<th scope="row" class={p.name === 'Frontman' ? `${pricingCellHighlightedClass} font-semibold text-primary-500` : `${pricingCellClass} font-semibold text-zinc-950`}>
+									{p.name}
+								</th>
+								<td class={p.name === 'Frontman' ? `${pricingCellHighlightedClass} font-bold text-zinc-950` : `${pricingCellClass} font-bold text-zinc-950`}>
+									{p.price}
+								</td>
+								<td class={p.name === 'Frontman' ? pricingCellHighlightedClass : pricingCellClass}>{p.model}</td>
+						<td class={p.name === 'Frontman' ? `${pricingCellHighlightedClass} text-[14px] text-zinc-700` : `${pricingCellClass} text-[14px] text-zinc-700`}>
+									{p.detail}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<!-- Individual Comparison Links -->
+	<section class="flex justify-center bg-[#09090b] px-5 py-16 text-zinc-50 md:px-6">
+		<div class="w-full max-w-[800px]">
+			<h2 class={darkSectionTitleClass}>Detailed Comparisons</h2>
+			<p class={darkSectionIntroClass}>
+				Each page below has a full feature table, prose analysis, workflow breakdown, and FAQ with structured data for search engines.
+			</p>
+			<div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 max-md:grid-cols-1">
+				{tools.filter(t => t.slug !== '').map((tool) => (
+					<a href={`/vs/${tool.slug}/`} class={linkCardClass}>
+					<span class="text-[12px] uppercase tracking-[0.05em] text-zinc-300">{tool.category}</span>
+						<h3 class="my-1 mb-2 text-[20px] font-bold text-zinc-50">Frontman vs {tool.name}</h3>
+					<p class="mb-3 text-[15px] leading-[1.5] text-zinc-300">{tool.description}</p>
+						<span class="text-[14px] font-medium text-primary-500 group-hover:underline group-hover:underline-offset-3">Read full comparison &rarr;</span>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- FAQ -->
+	<section class="flex justify-center bg-zinc-50 px-5 py-16 text-zinc-950 md:px-6">
+		<div class="w-full max-w-[800px]">
+			<h2 class={lightSectionTitleClass}>Frequently Asked Questions</h2>
+			<div class="border-t border-zinc-200">
+				{faqs.map((faq) => (
+					<details class="group cursor-pointer border-b border-zinc-200">
+						<summary class="flex w-full list-none items-center justify-between py-6 text-[17px] font-medium leading-[1.4] text-zinc-950 transition-colors hover:text-black [&::-webkit-details-marker]:hidden">
+							<span class="pr-6">{faq.question}</span>
+					<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-zinc-300 text-lg font-light text-zinc-300 transition-all duration-300 group-open:rotate-45 group-open:bg-zinc-100">
+								+
+							</span>
+						</summary>
+					<div class="max-w-[620px] pb-6 text-[15px] leading-[1.7] text-zinc-600">
+							<p class="m-0">{faq.answer}</p>
+						</div>
+					</details>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Related -->
+	<section class="flex justify-center bg-[#09090b] px-5 py-16 text-zinc-50 md:px-6">
+		<div class="w-full max-w-[800px]">
+			<p class="m-0 text-[17px] leading-[1.7] text-zinc-300">
+				For an in-depth review of the open-source tools in this list, see <a href="/blog/best-open-source-ai-coding-tools-2026/" class={textLinkClass}>Best Open-Source AI Coding Tools in 2026</a>.
+			</p>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="flex justify-center border-t border-zinc-800 bg-[#09090b] px-5 py-20 text-zinc-50 md:px-6 max-md:py-12">
+		<div class="w-full max-w-[720px]">
+			<h2 class="mb-2 text-[28px] font-bold tracking-[-0.02em] text-zinc-50 md:text-[36px]">Try Frontman</h2>
+			<p class="mb-8 text-[17px] text-zinc-300">One command for self-hosted local development. Hosted plans are coming soon.</p>
+			<div class="mb-8 flex flex-col gap-3">
+				<div class="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-1">
+					<code class="font-mono text-sm text-zinc-50"><span class="mr-2 text-primary-500">$</span> npx @frontman-ai/nextjs install</code>
+						<span class="text-[13px] text-zinc-300">Next.js</span>
+				</div>
+				<div class="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-1">
+					<code class="font-mono text-sm text-zinc-50"><span class="mr-2 text-primary-500">$</span> npx @frontman-ai/vite install</code>
+						<span class="text-[13px] text-zinc-300">Vite (React, Vue, Svelte, SolidJS)</span>
+				</div>
+				<div class="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-1">
+					<code class="font-mono text-sm text-zinc-50"><span class="mr-2 text-primary-500">$</span> astro add @frontman-ai/astro</code>
+					<span class="text-[13px] text-zinc-300">Astro</span>
+				</div>
+			</div>
+			<div class="flex items-center gap-6 max-md:flex-col max-md:items-start max-md:gap-3">
+				<Button size="lg" style="primary" link="https://github.com/frontman-ai/frontman">Star on GitHub</Button>
+				<a href="https://discord.gg/xk8uXJSvhC" target="_blank" rel="noopener noreferrer" class="text-[15px] text-zinc-300 no-underline transition-colors hover:text-zinc-50">Join Discord</a>
+			</div>
+		</div>
+	</section>
+</Layout>

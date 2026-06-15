@@ -1,0 +1,215 @@
+---
+// /vs/openclaw — Frontman vs OpenClaw Comparison Page
+// Targets: "frontman openclaw", "openclaw frontend editing", "openclaw browser dev tool",
+// "openclaw skill frontend", "openclaw vs frontman"
+// KEY ANGLE: Not a competitor — a complement. Frontman is the specialized frontend
+// visual editing layer that OpenClaw's general-purpose browser tool lacks.
+
+import Button from '../../components/ui/Button.astro'
+import ComparisonLayout from '../../layouts/ComparisonLayout.astro'
+import type {
+  ComparisonFeature,
+  CompetitorInfo,
+  FAQ,
+  SEOInfo,
+} from '../../layouts/ComparisonLayout.astro'
+
+const seo: SEOInfo = {
+  title: 'Frontman vs OpenClaw: Browser UI Editing',
+  description:
+    'OpenClaw is a general-purpose AI agent. Frontman is a browser-based visual frontend editor. See how they compare — and how they work together as an OpenClaw skill.',
+}
+
+const competitor: CompetitorInfo = {
+  name: 'OpenClaw',
+  slug: 'openclaw',
+  url: 'https://openclaw.ai',
+  category: 'DeveloperApplication',
+  description:
+    'Open-source general-purpose AI agent with browser automation, shell access, messaging integrations, and a large skills ecosystem.',
+  pricing: {
+    cost: 'Free',
+    model: 'Open source (MIT)',
+    features: [
+      'Free and open source (MIT)',
+      '5,400+ community skills via ClawHub',
+      'Supports multi-channel messaging (Slack, Telegram, Discord, WhatsApp)',
+      'Local-first architecture with markdown-based storage',
+      'Bring your own API keys for model providers',
+    ],
+  },
+}
+
+type Status = 'yes' | 'no' | 'partial'
+
+type Feature = {
+  name: string
+  frontman: Status
+  openclaw: Status
+  frontmanNote?: string
+  openclawNote?: string
+}
+
+const features: Feature[] = [
+  { name: 'Browser-based UI editing', frontman: 'yes', openclaw: 'partial', frontmanNote: 'Click elements, describe changes, get source-level edits', openclawNote: 'General browser automation — click, type, navigate' },
+  { name: 'Sees live DOM & computed CSS', frontman: 'yes', openclaw: 'partial', frontmanNote: 'MCP server exposes full DOM tree, runtime CSS values', openclawNote: 'Can read page content, limited CSS introspection' },
+  { name: 'Component tree awareness', frontman: 'yes', openclaw: 'no', frontmanNote: 'Knows which React/Vue/Svelte component renders each element', openclawNote: 'Sees HTML elements, not framework components' },
+  { name: 'Source map resolution', frontman: 'yes', openclaw: 'no', frontmanNote: 'Maps DOM node → source file + line number', openclawNote: 'Cannot trace DOM to source' },
+  { name: 'Framework integration', frontman: 'yes', openclaw: 'no', frontmanNote: 'Native plugins for Next.js, Astro, Vite', openclawNote: 'Framework-agnostic — no dev server integration' },
+  { name: 'Hot reload feedback loop', frontman: 'yes', openclaw: 'no', frontmanNote: 'Edits source → HMR updates browser instantly', openclawNote: 'Can edit files, must manually refresh to verify' },
+  { name: 'Shell command execution', frontman: 'no', openclaw: 'yes', openclawNote: 'Full terminal access, script execution' },
+  { name: 'Multi-channel messaging', frontman: 'no', openclaw: 'yes', openclawNote: 'Slack, Telegram, Discord, WhatsApp, and more' },
+  { name: 'General web automation', frontman: 'no', openclaw: 'yes', openclawNote: 'Navigate any site, fill forms, extract data' },
+  { name: 'File system management', frontman: 'partial', openclaw: 'yes', frontmanNote: 'Edits source files for frontend changes', openclawNote: 'Full file system access, any file type' },
+  { name: 'Skills/plugin ecosystem', frontman: 'no', openclaw: 'yes', openclawNote: '5,400+ community skills on ClawHub' },
+  { name: 'Works together', frontman: 'yes', openclaw: 'yes', frontmanNote: 'Available as an OpenClaw skill', openclawNote: 'Can use Frontman via skill install' },
+  { name: 'Open source', frontman: 'yes', openclaw: 'yes', frontmanNote: 'Apache 2.0 / AGPL-3.0', openclawNote: 'MIT' },
+  { name: 'BYOK (bring your own key)', frontman: 'yes', openclaw: 'yes', frontmanNote: 'OpenRouter, Anthropic, OpenAI', openclawNote: 'Any LLM provider' },
+  { name: 'Local-first / self-hostable', frontman: 'yes', openclaw: 'yes', frontmanNote: 'Runs on your machine, code never leaves', openclawNote: 'All data stored locally as markdown' },
+]
+
+const comparisonFeatures: ComparisonFeature[] = features.map((feature) => ({
+  name: feature.name,
+  frontman: feature.frontman,
+  competitor: feature.openclaw,
+  frontmanNote: feature.frontmanNote,
+  competitorNote: feature.openclawNote,
+}))
+
+const faqs: FAQ[] = [
+  {
+    question: 'Is Frontman a competitor to OpenClaw?',
+    answer:
+      'No. They serve different purposes and work well together. OpenClaw is a general-purpose AI agent that can control your browser, run shell commands, and work across messaging apps. Frontman is a specialized frontend editing tool that understands your component tree, computed CSS, and source maps. Frontman is available as an OpenClaw skill — install it with openclaw skill install frontman-dev.',
+  },
+  {
+    question: 'How do I use Frontman with OpenClaw?',
+    answer:
+      'Install the Frontman skill in OpenClaw with openclaw skill install frontman-dev. Then install Frontman in your project (npx @frontman-ai/nextjs install for Next.js, npx astro add @frontman-ai/astro for Astro, or npx @frontman-ai/vite install for Vite). Start your dev server and tell your OpenClaw agent to open localhost/frontman. The agent can then click elements, describe changes, and get real source-level edits with hot reload.',
+  },
+  {
+    question: 'What can Frontman do that OpenClaw browser tool cannot?',
+    answer:
+      'Frontman integrates with your framework as a dev server plugin and creates a browser-side MCP server. This gives it access to the component tree (which React/Vue/Svelte component renders each element), computed CSS values (runtime pixels, not class names), source map resolution (DOM node to exact file and line number), and hot reload feedback. OpenClaw browser tool sees HTML elements and can interact with them, but cannot trace them back to source components or make targeted source-level edits.',
+  },
+  {
+    question: 'What can OpenClaw do that Frontman cannot?',
+    answer:
+      'OpenClaw is a general-purpose agent. It runs shell commands, manages files, browses the open web, works across messaging channels (Slack, Telegram, Discord, WhatsApp), and has 5,400+ community skills for tasks like email, calendar, API integrations, and data extraction. Frontman is focused exclusively on visual frontend editing in your development environment.',
+  },
+  {
+    question: 'Can my designers use this combination?',
+    answer:
+      'Yes. Designers describe UI changes in whatever messaging app your team uses — Slack, Discord, Telegram. OpenClaw receives the message, uses the Frontman skill to open the app in the browser, click the relevant element, and make the edit. It posts a screenshot of the result back to the channel. The code diff goes through your normal review process. No IDE or terminal needed.',
+  },
+  {
+    question: 'Is this combination open source?',
+    answer:
+      'Yes. Frontman client libraries are Apache 2.0, the server is AGPL-3.0. OpenClaw is MIT licensed. The Frontman skill on ClawHub is MIT-0. Both tools run locally — your code and conversations never leave your machine. You bring your own API keys to both.',
+  },
+]
+---
+
+<ComparisonLayout
+  seo={seo}
+  competitor={competitor}
+  heroTitle="Frontman vs OpenClaw"
+  heroSubtitle="Specialized Frontend Editing Meets General-Purpose AI Agent"
+  features={comparisonFeatures}
+  faqs={faqs}
+>
+  <Fragment slot="hero-summary">
+    <p>
+      <a href="https://openclaw.ai" class="text-link" rel="nofollow">OpenClaw</a> is the most popular open-source AI agent in 2026 — 250,000+ GitHub stars, 5,400+ community skills, and support for every messaging platform from Slack to WhatsApp. It can control your browser, run shell commands, and automate workflows across your entire stack.
+    </p>
+    <p>
+      <a href="https://frontman.sh" class="text-link">Frontman</a> is an open-source AI coding agent built specifically for frontend development. It installs as a plugin in your dev server (Next.js, Astro, or Vite) and creates a browser-side MCP server that sees your component tree, computed CSS, source maps, and rendered DOM. Click any element, describe a change, and Frontman edits the source file with instant hot reload.
+    </p>
+    <p class="summary-emphasis">
+      They are not competitors — they are complementary. Frontman is available as an OpenClaw skill. Use OpenClaw for general-purpose automation, and Frontman for precise visual frontend editing in your codebase.
+    </p>
+  </Fragment>
+
+  <Fragment slot="competitor-strengths">
+    <p>OpenClaw became the fastest-growing open-source project in history for a reason. It is genuinely useful across a wide range of tasks.</p>
+    <p><strong>General-purpose automation.</strong> OpenClaw runs shell commands, manages files, calls APIs, and orchestrates multi-step workflows. It is not limited to any specific domain — it handles whatever you throw at it.</p>
+    <p><strong>Multi-channel support.</strong> Slack, Telegram, Discord, WhatsApp, Signal, iMessage, Teams, Matrix, IRC, and more. You talk to your agent where you already talk to your team.</p>
+    <p><strong>Community skills ecosystem.</strong> 5,400+ skills on ClawHub covering everything from email management to database administration to CI/CD automation. Installing a new capability is one command.</p>
+    <p><strong>Browser automation.</strong> OpenClaw can open tabs, navigate sites, click buttons, fill forms, take screenshots, and extract data. It works with any website, not just your own projects.</p>
+    <p><strong>Local-first architecture.</strong> All data — memory, conversations, files — stored as markdown on your disk. No external servers, no vendor lock-in. MIT licensed.</p>
+  </Fragment>
+
+  <Fragment slot="frontman-differentiators">
+    <p><strong>It understands your component tree.</strong> OpenClaw's browser tool sees HTML elements. Frontman sees React components, Vue instances, Svelte blocks, and Astro islands. When you click a card on screen, Frontman knows it is your <code>Card</code> component from <code>@company/ui</code>, rendered at line 47 of <code>Card.tsx</code>, with specific props and token-derived styles.</p>
+    <p><strong>It reads computed CSS, not class names.</strong> OpenClaw can read the page source and see <code>class="p-4 shadow-md"</code>. Frontman sees that <code>p-4</code> computes to <code>padding: 16px</code> and <code>shadow-md</code> renders as <code>box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1)</code>. When you say "make the shadow more subtle," Frontman knows the current runtime value.</p>
+    <p><strong>Source map resolution.</strong> Click a DOM element, and Frontman resolves it to the exact source file, component, and line number through the framework's source maps. No guessing which file to edit. This is possible because Frontman installs as a framework plugin inside your dev server — it has access to the build pipeline.</p>
+    <p><strong>Hot reload feedback loop.</strong> Frontman edits the source file, and the framework's HMR updates the browser instantly. Edit → see result → iterate. The AI verifies its own work by taking a screenshot after each edit. OpenClaw can edit files too, but it does not integrate with your dev server's hot reload pipeline.</p>
+    <p><strong>Click-to-select workflow.</strong> Instead of describing which element to change in words, you click it in the browser. The AI already has full context — the component, its styles, its position in the layout, and the source file. "Make this button primary" is unambiguous because the AI knows which button you mean.</p>
+    <p><strong>Real source file edits.</strong> Every change Frontman makes is a real edit to your source code — the same files your engineers write by hand. No CSS overrides, no separate layer. Changes go through your existing code review process.</p>
+  </Fragment>
+
+  <Fragment slot="who-should-use-competitor">
+    <p><strong>Use OpenClaw alone</strong> if you need a general-purpose AI agent for shell automation, web scraping, multi-channel messaging, file management, or workflow orchestration. You do not need Frontman unless you are doing frontend development.</p>
+  </Fragment>
+
+  <Fragment slot="who-should-use-frontman">
+    <p><strong>Use Frontman alone</strong> if you want browser-based visual editing for your dev server and your team already has a workflow that does not involve OpenClaw. Frontman works standalone — no OpenClaw required.</p>
+    <p><strong>Use both together</strong> if you want the best of both worlds: OpenClaw's general-purpose capabilities (messaging, shell, files, skills ecosystem) combined with Frontman's deep frontend editing (component tree, computed CSS, source maps, hot reload). This is the recommended setup for product teams where designers and PMs are involved in UI iteration.</p>
+  </Fragment>
+
+  <Fragment slot="post-faq">
+    <section class="flex justify-center bg-zinc-50 px-6 py-16 text-zinc-950 max-md:px-5 max-md:py-10">
+      <div class="w-full max-w-[720px]">
+        <h2 class="mb-6 !text-[32px] !font-bold !tracking-tight !text-zinc-950 max-md:!text-2xl">Using Them Together</h2>
+        <p class="text-zinc-700">Frontman is available as an OpenClaw skill. Install it in one command:</p>
+        <pre class="mb-4 overflow-x-auto rounded-lg bg-zinc-900 px-4 py-3 text-sm text-zinc-100"><code>openclaw skill install frontman-dev</code></pre>
+        <p class="text-zinc-700">Then install the Frontman plugin in your project:</p>
+        <pre class="mb-4 overflow-x-auto rounded-lg bg-zinc-900 px-4 py-3 text-sm text-zinc-100"><code>npx @frontman-ai/nextjs install    # Next.js
+npx astro add @frontman-ai/astro    # Astro
+npx @frontman-ai/vite install       # Vite</code></pre>
+        <p class="text-zinc-700">Once both are running, your OpenClaw agent gains specialized frontend editing capabilities. A typical workflow:</p>
+        <ul>
+          <li><strong>Designer in Slack:</strong> "The hero section spacing is off — it should be 48px gap, not 32"</li>
+          <li><strong>OpenClaw receives the message</strong> via Slack channel integration</li>
+          <li><strong>Frontman skill activates</strong> — opens the app in the browser, clicks the hero section</li>
+          <li><strong>Frontman's MCP server</strong> provides component tree, computed CSS, source location</li>
+          <li><strong>Source file edited</strong> — HMR updates the browser instantly</li>
+          <li><strong>Screenshot posted back to Slack</strong> — designer confirms it looks right</li>
+          <li><strong>PR opened</strong> — engineer reviews and merges as normal</li>
+        </ul>
+        <p class="text-zinc-700">OpenClaw handles the messaging, shell commands, git operations, and PR creation. Frontman handles the visual editing. Each tool does what it is best at.</p>
+      </div>
+    </section>
+  </Fragment>
+
+  <Fragment slot="cta">
+    <section class="flex justify-center border-t border-zinc-800 bg-zinc-950 px-6 py-20 max-md:px-5 max-md:py-12">
+      <div class="w-full max-w-[720px]">
+        <h2 class="mb-2 !text-4xl !font-bold !tracking-tight !text-zinc-50 max-md:!text-[28px]">Add Visual Frontend Editing to Your AI Agent</h2>
+        <p class="mb-8 text-[17px] text-zinc-300">Install the Frontman skill in OpenClaw. Free, open source, BYOK.</p>
+        <div class="mb-8 flex flex-col gap-3">
+          <div class="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-1">
+            <code class="font-mono text-sm text-zinc-50"><span class="mr-2 text-primary-500">$</span> openclaw skill install frontman-dev</code>
+            <span class="text-[13px] text-zinc-300">OpenClaw skill</span>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-1">
+            <code class="font-mono text-sm text-zinc-50"><span class="mr-2 text-primary-500">$</span> npx @frontman-ai/nextjs install</code>
+            <span class="text-[13px] text-zinc-300">Next.js</span>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-1">
+            <code class="font-mono text-sm text-zinc-50"><span class="mr-2 text-primary-500">$</span> npx @frontman-ai/vite install</code>
+            <span class="text-[13px] text-zinc-300">Vite (React, Vue, Svelte, SolidJS)</span>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-1">
+            <code class="font-mono text-sm text-zinc-50"><span class="mr-2 text-primary-500">$</span> astro add @frontman-ai/astro</code>
+            <span class="text-[13px] text-zinc-300">Astro</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-6 max-md:flex-col max-md:items-start max-md:gap-3">
+          <Button size="lg" style="primary" link="https://github.com/frontman-ai/frontman">Star on GitHub</Button>
+          <a href="https://discord.gg/xk8uXJSvhC" target="_blank" rel="noopener noreferrer" class="text-[15px] text-zinc-300 transition-colors hover:text-zinc-50">Join Discord</a>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</ComparisonLayout>

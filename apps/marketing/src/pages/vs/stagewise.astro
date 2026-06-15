@@ -1,0 +1,182 @@
+---
+// /vs/stagewise — Frontman vs Stagewise Comparison Page
+
+import ComparisonLayout from '../../layouts/ComparisonLayout.astro'
+import type {
+  Alternative,
+  ComparisonFeature,
+  CompetitorInfo,
+  FAQ,
+  SEOInfo,
+} from '../../layouts/ComparisonLayout.astro'
+
+const seo: SEOInfo = {
+  title: 'Frontman vs Stagewise: Browser AI Tools Compared',
+  description:
+    'Both let you click UI elements and edit code with AI. Frontman focuses on local framework integration and BYOK model support. Stagewise offers a hosted standalone agent and IDE bridge. Side-by-side feature breakdown.',
+}
+
+const competitor: CompetitorInfo = {
+  name: 'Stagewise',
+  slug: 'stagewise',
+  url: 'https://stagewise.io',
+  category: 'DeveloperApplication',
+  description:
+    'CLI-based browser overlay for AI coding context, with built-in agent options and IDE-agent bridge workflows.',
+  pricing: {
+    cost: '€0–€20/mo',
+    model: 'Freemium, AGPL-3.0',
+    features: [
+      'Free: ~10 prompts/day',
+      'Pro: €20/month (~100 prompts/day)',
+      'Built-in agent uses their infrastructure',
+      'IDE agent bridge mode may bypass limits',
+      'AGPL-3.0 license',
+    ],
+  },
+}
+
+const features: ComparisonFeature[] = [
+  { name: 'Click-to-select elements', frontman: 'yes', competitor: 'yes', frontmanNote: 'In your running app', competitorNote: 'In your running app' },
+  { name: 'Sees live DOM & styles', frontman: 'yes', competitor: 'yes', frontmanNote: 'Via framework middleware', competitorNote: 'Via CLI-injected toolbar' },
+  { name: 'Natural language code edits', frontman: 'yes', competitor: 'yes', frontmanNote: 'Self-contained agent', competitorNote: 'Built-in agent or IDE agent bridge' },
+  { name: 'Hot reload feedback loop', frontman: 'yes', competitor: 'yes', frontmanNote: 'Instant via HMR', competitorNote: 'Instant via HMR' },
+  { name: 'Deep framework middleware', frontman: 'yes', competitor: 'no', frontmanNote: 'Component tree, props, server state', competitorNote: 'DOM-level only' },
+  { name: 'Free self-hosting', frontman: 'yes', competitor: 'yes', frontmanNote: 'Open-source self-hosting with BYOK', competitorNote: '10 prompts/day free, 100/day for €20/mo hosted plan' },
+  { name: 'BYOK (bring your own key)', frontman: 'yes', competitor: 'partial', frontmanNote: 'Any LLM provider directly', competitorNote: 'Via IDE agent bridge only' },
+  { name: 'Zero codebase install', frontman: 'no', competitor: 'yes', frontmanNote: 'Requires framework adapter', competitorNote: 'npx stagewise@latest — nothing installed' },
+  { name: 'IDE agent bridge', frontman: 'no', competitor: 'yes', competitorNote: 'Cursor, Copilot, Windsurf, Cline, etc.' },
+  { name: 'Framework-agnostic', frontman: 'partial', competitor: 'yes', frontmanNote: 'Next.js, Astro, Vite', competitorNote: 'Any framework including Angular' },
+  { name: 'Server-side context', frontman: 'yes', competitor: 'no', frontmanNote: 'Routes, server logs, query timing', competitorNote: 'Browser-only context' },
+  { name: 'Designer/PM friendly', frontman: 'yes', competitor: 'yes', frontmanNote: 'No IDE needed', competitorNote: 'No IDE needed' },
+  { name: 'Open source', frontman: 'yes', competitor: 'yes', frontmanNote: 'Apache 2.0 (client) / AGPL-3.0', competitorNote: 'AGPL-3.0' },
+  { name: 'Self-hostable (fully local)', frontman: 'yes', competitor: 'partial', frontmanNote: 'Everything runs locally', competitorNote: 'Built-in agent has SaaS dependency' },
+  { name: 'Plugin system', frontman: 'no', competitor: 'yes', competitorNote: 'Extensible via plugins' },
+  { name: 'VS Code extension', frontman: 'no', competitor: 'yes', competitorNote: 'Stagewise VSCode extension' },
+]
+
+const faqs: FAQ[] = [
+  {
+    question: 'What is the difference between Frontman and Stagewise?',
+    answer:
+      'Both tools let you click elements in your running app and describe changes in natural language. The key difference is architecture: Stagewise is a CLI overlay that injects a toolbar into your browser and can bridge to IDE agents like Cursor. Frontman installs as framework middleware (Next.js, Astro, Vite) and runs its own self-contained agent with deep access to the component tree, props, server state, and computed styles. Stagewise is faster to try (zero install), while Frontman gives deeper framework context and remains self-hostable.',
+  },
+  {
+    question: 'Is Frontman a self-hostable alternative to Stagewise?',
+    answer:
+      'Yes. Frontman can be self-hosted under its open-source licenses, and you bring your own API keys to Claude, ChatGPT, or OpenRouter. Hosted Frontman plans are moving to paid subscriptions, while self-hosting remains available.',
+  },
+  {
+    question: 'Can I use Stagewise and Frontman together?',
+    answer:
+      'In theory, yes — they operate differently. Stagewise injects a toolbar via CLI, while Frontman runs as framework middleware. However, using both simultaneously on the same dev server may cause conflicts. Most developers choose one based on their workflow: Stagewise if they want to bridge to an existing IDE agent, Frontman if they want a self-contained agent with deeper framework context.',
+  },
+  {
+    question: 'Does Frontman work with Cursor like Stagewise does?',
+    answer:
+      'Differently. Stagewise acts as a bridge — it sends browser context to Cursor\'s agent for code edits. Frontman is a self-contained agent that doesn\'t need Cursor or any IDE. It has its own AI agent that reads the browser context and generates code edits directly. You can still use Cursor for backend coding alongside Frontman for visual frontend editing — they edit the same source files.',
+  },
+  {
+    question: 'Which tool has deeper browser context?',
+    answer:
+      'Frontman. Because it installs as framework middleware (not a CLI overlay), Frontman has access to the component tree at the framework level — React fiber nodes, Vue reactivity graph, or Svelte component tree. It also sees server-side context like routes, server logs, and query timing. Stagewise sees the DOM and computed styles but operates at a shallower level since it doesn\'t integrate into the framework\'s runtime.',
+  },
+  {
+    question: 'Which tool is easier to set up?',
+    answer:
+      'Stagewise. You run npx stagewise@latest in a second terminal and it works with any framework immediately — no changes to your codebase. Frontman requires installing a framework adapter (e.g., npx @frontman-ai/nextjs install for Next.js) which adds a small amount of middleware to your dev server. Frontman\'s setup takes about 60 seconds more but provides deeper integration in return.',
+  },
+]
+
+const alternatives: Alternative[] = [
+  { name: 'Frontman', slug: '', oneLiner: 'Framework-aware browser middleware with deep runtime context and no prompt caps.' },
+  { name: 'Cursor', slug: 'cursor', oneLiner: 'General-purpose AI IDE with agent mode and autocomplete.' },
+  { name: 'Windsurf', slug: 'windsurf', oneLiner: 'AI IDE with embedded browser preview and Cascade agent.' },
+  { name: 'GitHub Copilot', slug: 'copilot', oneLiner: 'IDE-native assistant with strong GitHub workflow integration.' },
+  { name: 'Claude Code', slug: 'claude-code', oneLiner: 'Terminal-first agent with shell and git automation.' },
+]
+
+const frontmanPricingFeatures = [
+  'Unlimited prompts, no daily caps',
+  'Bring your own API keys',
+  'Apache 2.0 (client) / AGPL-3.0 (server)',
+  'You pay your LLM provider directly',
+  'Self-hostable, fully local',
+]
+---
+
+<ComparisonLayout
+  seo={seo}
+  competitor={competitor}
+  heroTitle="Frontman vs Stagewise"
+  heroSubtitle="Two Browser-Based AI Coding Tools, Different Architecture"
+  features={features}
+  faqs={faqs}
+  alternatives={alternatives}
+  frontmanPricing={{ features: frontmanPricingFeatures }}
+>
+  <Fragment slot="hero-summary">
+    <p>
+      <a href="https://frontman.sh" class="text-link">Frontman</a> and <a href="https://stagewise.io" class="text-link" rel="nofollow">Stagewise</a> both let you click elements in your running app, describe changes in natural language, and get real source code edits. They solve the same problem — AI coding tools that can't see the browser — but with fundamentally different architectures.
+    </p>
+    <p>
+      <strong>Frontman</strong> is an open-source AI coding agent that hooks into your dev server as framework middleware (Next.js, Astro, Vite). It runs its own self-contained agent with deep access to the component tree, computed styles, server routes, and server logs. Free and unlimited — you bring your own API keys.
+    </p>
+    <p>
+      <strong>Stagewise</strong> is a YC-backed CLI tool that injects a toolbar into your browser. It captures DOM context and routes it to its own built-in agent or bridges to IDE agents like Cursor, Copilot, and Windsurf. Framework-agnostic with zero codebase changes, but limited to 10 free prompts/day (€20/month for 100/day).
+    </p>
+	<p class="summary-emphasis">
+		The core tradeoff: Stagewise is faster to try and bridges to your existing IDE. Frontman goes deeper into the framework runtime and remains self-hostable with BYOK.
+	</p>
+  </Fragment>
+
+  <Fragment slot="competitor-strengths">
+    <p>Stagewise has real traction — 6,500+ GitHub stars and YC backing. It deserves credit for popularizing the "click elements in the browser, describe changes" workflow.</p>
+    <p><strong>Zero installation friction.</strong> Run <code>npx stagewise@latest</code> in a terminal next to your dev server. No framework adapters, no config files, no changes to your codebase. You're editing visually in 30 seconds. This is the lowest barrier to entry of any browser-based AI coding tool.</p>
+    <p>Stagewise can route browser context to your existing IDE agent — Cursor, Copilot, Windsurf, Cline, and others. If you're already invested in an IDE agent's workflow, Stagewise adds browser awareness without switching tools.</p>
+    <p><strong>Framework-agnostic.</strong> Because Stagewise operates as a CLI overlay rather than framework middleware, it works with any framework — including Angular, which Frontman doesn't support. If your stack isn't Next.js, Astro, or Vite, Stagewise is the option that works today.</p>
+    <p><strong>Plugin system and VS Code extension.</strong> Stagewise has an extensibility layer and a dedicated VS Code extension. Frontman currently has neither.</p>
+  </Fragment>
+
+  <Fragment slot="frontman-differentiators">
+    <p>Frontman and Stagewise look similar on the surface — both let you click elements and describe changes. The difference is depth. Stagewise injects a toolbar on top of your app. Frontman wires into the app itself.</p>
+    <p><strong>Framework middleware vs CLI overlay.</strong> Frontman installs as a plugin into your dev server — <code>@frontman-ai/nextjs</code>, <code>@frontman-ai/astro</code>, or <code>@frontman-ai/vite</code>. This gives it access to information a CLI overlay can't reach: the React fiber tree, Vue reactivity graph, component props, server-side routes, server logs, and query timing. When you click a button, Frontman knows not just what DOM element it is, but which component rendered it, what props it received, and what server endpoint it calls.</p>
+	<p><strong>Self-hostable and BYOK.</strong> Stagewise's free tier caps you at 10 prompts per day. Their Pro plan is €20/month for 100 prompts/day. Frontman remains free to self-host under its open-source licenses, while hosted Frontman plans are moving to paid subscriptions. You bring your own API keys and pay your LLM provider directly.</p>
+    <p><strong>Self-contained agent.</strong> Frontman runs its own AI agent — it doesn't need Cursor, Copilot, or any IDE running alongside it. The agent has full access to the framework runtime context and generates code edits directly. This means faster iteration (no roundtrip through an IDE agent) and simpler architecture (one tool instead of two).</p>
+    <p>Because Frontman is framework middleware, it sees both sides: the client-side DOM and the server-side context. It knows your routes, sees server logs, and can access server-side state. Stagewise operates purely on the client side.</p>
+    <p><strong>True BYOK.</strong> Frontman connects directly to any LLM provider — Claude, ChatGPT, OpenRouter, or any OpenAI-compatible API. Stagewise's "bring your own model" works through IDE agent bridges, not direct API key input.</p>
+  </Fragment>
+
+  <Fragment slot="who-should-use-competitor">
+    <p>Stagewise is the better choice when you want browser-based AI coding with minimal commitment:</p>
+    <ul>
+      <li><strong>Quick evaluation</strong> — want to try browser-aware AI editing in 30 seconds without installing anything into your project</li>
+      <li><strong>IDE agent users</strong> — already using Cursor, Copilot, or Windsurf and want to add browser context to your existing agent</li>
+      <li><strong>Angular or non-supported framework</strong> — your stack isn't Next.js, Astro, or Vite and you need something framework-agnostic</li>
+      <li><strong>Occasional use</strong> — 10 prompts/day is enough for your workflow and you don't want to manage API keys</li>
+    </ul>
+  </Fragment>
+
+  <Fragment slot="who-should-use-frontman">
+    <p>Frontman is the better choice when you need deeper integration and freedom from prompt limits:</p>
+    <ul>
+      <li><strong>Daily frontend development</strong> — 10 prompts/day isn't enough and you don't want to pay €20/month for a cap of 100</li>
+      <li><strong>Next.js, Astro, or Vite projects</strong> — Frontman's middleware gives you deeper context than any CLI overlay</li>
+      <li><strong>Teams with designers or PMs</strong> — non-technical team members can make visual changes without an IDE or a Cursor subscription</li>
+		<li><strong>Open-source and vendor-independent</strong> — you want full control, BYOK, and a self-hostable development workflow</li>
+      <li><strong>Server-side context matters</strong> — you need the AI to understand routes, server logs, and server-side state alongside the visual UI</li>
+    </ul>
+    <p>If you hit Stagewise's prompt limits or need deeper framework context, Frontman is worth evaluating.</p>
+    <p>Also see: <a href="/vs/cursor/" class="text-link">Frontman vs Cursor</a> for a comparison with a full AI-powered IDE.</p>
+  </Fragment>
+
+  <Fragment slot="post-faq">
+    <section class="flex justify-center bg-zinc-950 px-6 py-16 text-zinc-50 max-md:px-5 max-md:py-10">
+      <div class="w-full max-w-[720px]">
+        <p class="text-[17px] leading-[1.7] text-zinc-300">
+          Part of our <a href="/blog/best-open-source-ai-coding-tools-2026/" class="text-primary-500 underline underline-offset-2 transition-colors hover:text-primary-400">best open-source AI coding tools comparison</a> covering 12 tools across CLI, IDE, and browser categories.
+        </p>
+      </div>
+    </section>
+  </Fragment>
+</ComparisonLayout>

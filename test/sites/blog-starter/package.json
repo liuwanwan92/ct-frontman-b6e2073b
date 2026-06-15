@@ -1,0 +1,36 @@
+{
+	"name": "@frontman/test-blog-starter",
+	"private": true,
+	"scripts": {
+		"dev": "next dev --turbopack",
+		"dev:ssl": "next dev --turbopack --experimental-https --experimental-https-key ../../../.certs/frontman.local-key.pem --experimental-https-cert ../../../.certs/frontman.local.pem -p 3001 -H frontman.local",
+		"debug": "NODE_OPTIONS='--inspect' next dev --turbopack",
+		"build": "next build",
+		"start": "next start"
+	},
+	"dependencies": {
+		"@frontman-ai/nextjs": "workspace:*",
+		"@opentelemetry/api": "^1.9.1",
+		"@opentelemetry/sdk-logs": "^0.215.0",
+		"@opentelemetry/sdk-node": "^0.215.0",
+		"@opentelemetry/sdk-trace-base": "^2.6.1",
+		"classnames": "^2.5.1",
+		"date-fns": "^4.1.0",
+		"gray-matter": "^4.0.3",
+		"next": "~16.2.4",
+		"react": "19.2.5",
+		"react-dom": "19.2.5",
+		"remark": "^15.0.1",
+		"remark-html": "^16.0.1"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "4.2.4",
+		"@types/node": "^25.6.0",
+		"@types/react": "^19.2.14",
+		"@types/react-dom": "^19.2.2",
+		"autoprefixer": "^10.5.0",
+		"postcss": "^8.4.38",
+		"tailwindcss": "^4.2.4",
+		"typescript": "6.0.3"
+	}
+}

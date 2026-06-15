@@ -1,0 +1,228 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const SEO = {
+	title: 'Design System Workflows | Frontman',
+	description:
+		'Use Frontman to maintain your design system in the browser, trace components back to source, and ship reviewable UI changes without the usual ticket backlog.'
+}
+
+const pillars = [
+	{
+		title: 'Click the live UI',
+		description:
+			'Start from the running product instead of guessing which component or token file controls the screen you are looking at.'
+	},
+	{
+		title: 'Trace changes to source',
+		description:
+			'Frontman maps the selected element back to the framework component and source file so edits happen in the real system, not in screenshots or override layers.'
+	},
+	{
+		title: 'Ship normal diffs',
+		description:
+			'Every update still lands as a regular code diff and goes through your existing review process, which keeps engineering in control of what gets merged.'
+	}
+]
+
+const roles = [
+	{
+		title: 'Designers',
+		description:
+			'Fix spacing drift, token mismatches, component states, and content issues without waiting for a backlog slot just to make a visual correction.'
+	},
+	{
+		title: 'Product managers',
+		description:
+			'Update copy, CTAs, and landing-page details directly in the real product while still handing engineering a clean PR instead of a vague ticket.'
+	},
+	{
+		title: 'Engineers',
+		description:
+			'Review focused changes instead of context-switching into low-risk design-system maintenance work that other teams already know how to describe.'
+	}
+]
+
+const faqs = [
+	{
+		question: 'Is this a public page about Frontman or internal design documentation?',
+		answer:
+			'This page is public. It explains how Frontman helps teams maintain a design system in a real product. Internal implementation details still belong in your private docs or repository.'
+	},
+	{
+		question: 'Does Frontman bypass code review for design system updates?',
+		answer:
+			'No. Frontman produces normal file edits and git diffs. Your team still reviews, approves, and merges changes through the same process you already use today.'
+	},
+	{
+		question: 'Why does this help design systems specifically?',
+		answer:
+			'Design systems drift when the people who notice visual problems cannot directly fix them. Frontman closes that loop by letting teams start from the browser and edit the actual source behind the rendered UI.'
+	},
+	{
+		question: 'Can Frontman work with existing frameworks and component libraries?',
+		answer:
+			'Yes. Frontman is built for framework-aware workflows in real apps, including Next.js, Astro, and Vite projects. It works with the components and code structure your team already maintains.'
+	}
+]
+
+const faqJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((faq) => ({
+		'@type': 'Question',
+		name: faq.question,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: faq.answer
+		}
+	}))
+}
+---
+
+<Layout title={SEO.title} description={SEO.description}>
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+	<section class="border-b border-neutral-200 bg-neutral-50 py-20 dark:border-neutral-800 dark:bg-neutral-950">
+		<div class="mx-auto max-w-4xl px-6 text-center">
+			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-500">Design System</p>
+			<h1 class="mt-4 text-4xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-5xl">
+				Design System Workflows with Frontman
+			</h1>
+			<p class="mx-auto mt-6 max-w-3xl text-lg leading-8 text-neutral-600 dark:text-neutral-300">
+				Frontman helps teams maintain a design system from the browser instead of through screenshots,
+				tickets, and handoff loops. Click the live UI, describe the change, and review the resulting
+				code diff like any other update.
+			</p>
+			<div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+				<a
+					href="/how-it-works/"
+					class="rounded-md bg-primary-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-400 dark:text-white"
+				>
+					See how it works
+				</a>
+				<a
+					href="/docs/installation/"
+					class="rounded-md border border-neutral-300 px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:border-primary-400 hover:text-primary-600 dark:border-neutral-700 dark:text-white dark:hover:border-primary-500 dark:hover:text-primary-400"
+				>
+					Install Frontman
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-16 sm:py-20">
+		<div class="mx-auto max-w-5xl px-6">
+			<div class="grid gap-6 lg:grid-cols-3">
+				{pillars.map((pillar) => (
+					<div class="rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+						<h2 class="text-xl font-semibold text-neutral-950 dark:text-white">{pillar.title}</h2>
+						<p class="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-300">{pillar.description}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="border-y border-neutral-200 bg-neutral-50 py-16 dark:border-neutral-800 dark:bg-neutral-950">
+		<div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr]">
+			<div>
+				<h2 class="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">
+					Why design system work gets stuck
+				</h2>
+				<p class="mt-4 text-base leading-7 text-neutral-600 dark:text-neutral-300">
+					Most design system issues are not hard engineering problems. They are coordination problems.
+					A token mismatch, spacing drift, stale component variant, or CTA copy issue gets noticed by the
+					people closest to the UI, but the actual fix still waits on someone else to translate it into code.
+				</p>
+				<p class="mt-4 text-base leading-7 text-neutral-600 dark:text-neutral-300">
+					Frontman shortens that loop. Teams can work from the rendered interface, connect the request to the
+					right source file, and hand engineering a reviewable patch instead of another backlog item.
+				</p>
+			</div>
+
+			<div class="rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+				<h2 class="text-xl font-semibold text-neutral-950 dark:text-white">Good fits for Frontman</h2>
+				<ul class="mt-4 space-y-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">
+					<li class="flex gap-3"><span class="mt-1 text-primary-500">•</span><span>Design token and component consistency work</span></li>
+					<li class="flex gap-3"><span class="mt-1 text-primary-500">•</span><span>Cross-functional landing-page and marketing updates</span></li>
+					<li class="flex gap-3"><span class="mt-1 text-primary-500">•</span><span>Visual QA fixes that are obvious in the browser but slow in ticket form</span></li>
+					<li class="flex gap-3"><span class="mt-1 text-primary-500">•</span><span>Existing component libraries that should stay reviewable and source-controlled</span></li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-16 sm:py-20">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">
+				Who this workflow helps
+			</h2>
+			<div class="mt-8 grid gap-6 lg:grid-cols-3">
+				{roles.map((role) => (
+					<div class="rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+						<h3 class="text-xl font-semibold text-neutral-950 dark:text-white">{role.title}</h3>
+						<p class="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-300">{role.description}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="border-y border-neutral-200 bg-neutral-50 py-16 dark:border-neutral-800 dark:bg-neutral-950">
+		<div class="mx-auto max-w-5xl px-6">
+			<h2 class="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">
+				Learn more about Frontman for design system teams
+			</h2>
+			<div class="mt-8 grid gap-4 md:grid-cols-2">
+				<a href="/blog/team-collaboration/" class="rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-primary-300 hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-primary-600">
+					<h3 class="text-lg font-semibold text-neutral-950 dark:text-white">Team collaboration for design systems</h3>
+					<p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">See how design-system maintenance can move faster without removing engineering review.</p>
+				</a>
+				<a href="/blog/ai-coding-agents-blind-to-ui/" class="rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-primary-300 hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-primary-600">
+					<h3 class="text-lg font-semibold text-neutral-950 dark:text-white">Why general AI agents miss visual work</h3>
+					<p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">Understand why browser context matters for design-system and UI changes.</p>
+				</a>
+				<a href="/blog/security/" class="rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-primary-300 hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-primary-600">
+					<h3 class="text-lg font-semibold text-neutral-950 dark:text-white">Security and reviewability</h3>
+					<p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">See how Frontman keeps changes reviewable and scoped to the project source.</p>
+				</a>
+				<a href="/docs/reference/self-hosting/" class="rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-primary-300 hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-primary-600">
+					<h3 class="text-lg font-semibold text-neutral-950 dark:text-white">Self-hosting and team setup</h3>
+					<p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">Run Frontman in the environments your team already uses and controls.</p>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-16 sm:py-20">
+		<div class="mx-auto max-w-4xl px-6">
+			<h2 class="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">Frequently asked questions</h2>
+			<div class="mt-8 space-y-4">
+				{faqs.map((faq) => (
+					<details class="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
+						<summary class="cursor-pointer list-none text-lg font-semibold text-neutral-950 dark:text-white">
+							{faq.question}
+						</summary>
+						<p class="mt-4 text-base leading-7 text-neutral-600 dark:text-neutral-300">{faq.answer}</p>
+					</details>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="pb-16 sm:pb-20">
+		<div class="mx-auto max-w-4xl px-6 text-center">
+			<h2 class="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">
+				Ready to maintain your design system from the browser?
+			</h2>
+			<p class="mt-4 text-base leading-7 text-neutral-600 dark:text-neutral-300">
+				Install Frontman in an existing app, connect your provider, and start from the UI instead of from another handoff document.
+			</p>
+			<div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+				<a class="rounded-md bg-primary-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-400 dark:text-white" href="/docs/installation/">Install Frontman</a>
+				<a class="rounded-md border border-neutral-300 px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:border-primary-400 hover:text-primary-600 dark:border-neutral-700 dark:text-white dark:hover:border-primary-500 dark:hover:text-primary-400" href="/contact/">Talk to the team</a>
+			</div>
+		</div>
+	</section>
+</Layout>

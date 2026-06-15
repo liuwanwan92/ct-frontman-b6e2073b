@@ -1,0 +1,12 @@
+---
+import termsContent from '../data/markdown-files/terms.md?raw'
+import LegalDocument from '../components/legal/LegalDocument.astro'
+
+const SEO = {
+	title: 'Terms of Use | Frontman',
+	description:
+		'Read the Terms of Use for Frontman. Learn about the business terms governing your use of the hosted Frontman service.'
+}
+---
+
+<LegalDocument title={SEO.title} description={SEO.description} heading="Terms of Use" content={termsContent} />
