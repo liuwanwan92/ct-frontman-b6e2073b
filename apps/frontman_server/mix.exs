@@ -69,7 +69,7 @@ defmodule FrontmanServer.MixProject do
       {:ecto_sql, "~> 3.13"},
       {:postgrex, ">= 0.0.0"},
       {:phoenix_html, "~> 4.1"},
-      {:phoenix_live_view, "~> 1.1.0"},
+      {:phoenix_live_view, "~> 1.2.8"},
       {:phoenix_live_dashboard, "~> 0.8.3"},
       {:req_llm, github: "agentjido/req_llm", branch: "main", override: true},
       {:heroicons,
@@ -95,7 +95,7 @@ defmodule FrontmanServer.MixProject do
       # Sentry error tracking
       {:sentry, "~> 13.0"},
       # WorkOS for OAuth (GitHub, Google)
-      {:workos, "~> 1.1"},
+      {:workos, "~> 3.0"},
       # ==================DEV/Test=========================
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
